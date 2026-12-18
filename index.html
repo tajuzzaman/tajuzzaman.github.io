@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Tajuzzaman — Software Architect, Business Owner and Technology Entrepreneur. Building Digital Solutions. Turning Ideas Into Reality.">
-  <meta property="og:title" content="Tajuzzaman | Digital Solutions & Technology">
-  <meta property="og:description" content="Software Architect · Business Owner · Technology Entrepreneur">
+  <meta name="description" content="Tajuzzaman builds software for real businesses. Clean architecture. Practical solutions. Long-term reliability. No overengineering. No unnecessary complexity.">
+  <meta property="og:title" content="Tajuzzaman — Clean architecture. Practical solutions.">
+  <meta property="og:description" content="Clean architecture. Practical solutions. Long-term reliability. No overengineering. No unnecessary complexity.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tajuzzaman.github.io/">
-  <title>Tajuzzaman — Building Digital Solutions</title>
+  <title>Tajuzzaman — Clean architecture. Practical solutions.</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- Mark that JS is running, so .reveal only hides content when the animation script can show it again. -->
   <script>document.documentElement.classList.add('js');</script>
@@ -47,10 +47,21 @@
         linear-gradient(135deg,#eaf1f8,#f8fafc 55%,#dbe8f4);
     }
     .project-image { background: linear-gradient(135deg,#eaf1f8,#f8fafc); }
+    /* The "No overengineering" signature: a red-pen line drawn through the word once it scrolls into view. */
+    .strike {
+      background-image: linear-gradient(#e11d48, #e11d48);
+      background-repeat: no-repeat;
+      background-position: 0 58%;
+      background-size: 100% 2px;
+    }
+    .js .reveal .strike { background-size: 0% 2px; transition: background-size .6s ease .45s; }
+    .js .reveal.visible .strike { background-size: 100% 2px; }
+    .js .reveal.visible .strike + .strike { transition-delay: .9s; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; transition-delay: 0s !important; }
       .js .reveal { opacity: 1; transform: none; }
+      .js .reveal .strike { background-size: 100% 2px; }
     }
   </style>
 </head>
@@ -61,7 +72,7 @@
       <a href="#home" class="text-lg font-extrabold tracking-tight text-ink">TAJUZZAMAN<span class="text-brand">.</span></a>
       <nav class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex" aria-label="Main navigation">
         <a class="nav-link" href="#about" data-en="About" data-ms="Tentang">About</a>
-        <a class="nav-link" href="#expertise" data-en="Expertise" data-ms="Kepakaran">Expertise</a>
+        <a class="nav-link" href="#principles" data-en="Principles" data-ms="Prinsip">Principles</a>
         <a class="nav-link" href="#work" data-en="Work" data-ms="Projek">Work</a>
         <a class="nav-link" href="#writing" data-en="Writing" data-ms="Penulisan">Writing</a>
         <a class="nav-link" href="#contact" data-en="Contact" data-ms="Hubungi">Contact</a>
@@ -75,7 +86,7 @@
     <nav id="mobileMenu" class="hidden border-t border-line bg-white px-5 py-3 md:hidden" aria-label="Mobile navigation">
       <div class="flex flex-col gap-1 text-sm font-medium text-slate-600">
         <a class="rounded-lg px-3 py-2" href="#about" data-en="About" data-ms="Tentang">About</a>
-        <a class="rounded-lg px-3 py-2" href="#expertise" data-en="Expertise" data-ms="Kepakaran">Expertise</a>
+        <a class="rounded-lg px-3 py-2" href="#principles" data-en="Principles" data-ms="Prinsip">Principles</a>
         <a class="rounded-lg px-3 py-2" href="#work" data-en="Work" data-ms="Projek">Work</a>
         <a class="rounded-lg px-3 py-2" href="#writing" data-en="Writing" data-ms="Penulisan">Writing</a>
         <a class="rounded-lg px-3 py-2" href="#contact" data-en="Contact" data-ms="Hubungi">Contact</a>
@@ -90,17 +101,20 @@
         <div class="reveal">
           <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.14em] text-brand">
             <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-            <span data-en="Software Architect & Technology Entrepreneur" data-ms="Software Architect & Usahawan Teknologi">Software Architect & Technology Entrepreneur</span>
+            <span data-en="Hi, I'm Tajuzzaman" data-ms="Hai, saya Tajuzzaman">Hi, I'm Tajuzzaman</span>
           </div>
-          <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-            Building Digital Solutions.<br><span class="text-brand">Turning Ideas Into Reality.</span>
+          <!-- The tagline stays in English in both languages: it is the signature line. -->
+          <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
+            Clean architecture.<br>Practical solutions.<br><span class="text-brand">Long-term reliability.</span>
           </h1>
-          <p class="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg"
-             data-en="I design and build practical software solutions that help businesses grow, operate smarter and embrace digital transformation."
-             data-ms="Saya mereka bentuk dan membangunkan penyelesaian perisian praktikal yang membantu perniagaan berkembang, beroperasi dengan lebih cekap dan menerima transformasi digital.">
-            I design and build practical software solutions that help businesses grow, operate smarter and embrace digital transformation.
+          <p class="mt-6 text-xl font-bold tracking-tight text-slate-400 sm:text-2xl">
+            No <span class="strike">overengineering</span>. No <span class="strike">unnecessary complexity</span>.
           </p>
-          <p class="mt-4 text-sm font-semibold text-slate-500">Software Architect · Business Owner · Technology Entrepreneur</p>
+          <p class="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg"
+             data-en="For over a decade I've built the systems businesses run on every day: HR and payroll, legal practice management and custom tools. The goal never changes: software that's easy to understand, simple to change and still working years from now."
+             data-ms="Lebih sedekad saya membina sistem yang digunakan oleh perniagaan setiap hari: HR dan gaji, pengurusan amalan guaman dan sistem tersuai. Matlamatnya tetap sama: perisian yang mudah difahami, mudah diubah dan masih berfungsi bertahun-tahun dari sekarang.">
+            For over a decade I've built the systems businesses run on every day: HR and payroll, legal practice management and custom tools. The goal never changes: software that's easy to understand, simple to change and still working years from now.
+          </p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
             <button id="saveContactHero" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-900/10 transition hover:-translate-y-0.5 hover:bg-blue-800">
               <i data-lucide="contact-round" class="h-4 w-4"></i><span data-en="Save My Contact" data-ms="Simpan Kenalan">Save My Contact</span>
@@ -120,21 +134,21 @@
             <div class="portrait-pattern flex min-h-[390px] flex-col items-center justify-center rounded-[1.5rem] px-8 py-12 text-center sm:min-h-[470px]">
               <!-- Replace this portrait placeholder with your own image: assets/tajuzzaman.jpg -->
               <div class="flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border-8 border-white/80 bg-white text-5xl font-extrabold text-brand shadow-xl">
-                <img id="profilePhoto" src="assets/tajuzzaman.jpg" alt="Tajuzzaman — corporate casual portrait" class="hidden h-full w-full object-cover" onerror="this.classList.add('hidden')">
+                <img id="profilePhoto" src="assets/tajuzzaman.jpg" alt="Tajuzzaman" class="hidden h-full w-full object-cover" onerror="this.classList.add('hidden')">
                 <span id="portraitInitials">T</span>
               </div>
               <p class="mt-7 text-xl font-bold text-ink">Tajuzzaman</p>
-              <p class="mt-1 text-sm text-slate-600">Software Architect & Entrepreneur</p>
+              <p class="mt-1 text-sm text-slate-600" data-en="Builds software that lasts." data-ms="Membina perisian yang tahan lama.">Builds software that lasts.</p>
               <div class="mt-6 flex flex-wrap justify-center gap-2">
-                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Software</span>
-                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Business</span>
-                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Innovation</span>
+                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Clean</span>
+                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Practical</span>
+                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Reliable</span>
               </div>
             </div>
           </div>
           <div class="absolute -bottom-5 -left-5 hidden rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-soft sm:block">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">My approach</p>
-            <p class="mt-1 text-sm font-bold text-ink">Technology with purpose.</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400" data-en="My rule" data-ms="Peraturan saya">My rule</p>
+            <p class="mt-1 text-sm font-bold text-ink" data-en="If it isn't needed, it isn't built." data-ms="Kalau tak perlu, tak dibina.">If it isn't needed, it isn't built.</p>
           </div>
         </div>
       </div>
@@ -145,17 +159,55 @@
       <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.72fr_1.28fr] lg:px-8">
         <div class="reveal">
           <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="A LITTLE INTRODUCTION" data-ms="PENGENALAN RINGKAS">A LITTLE INTRODUCTION</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="A passion for technology. A mind for business." data-ms="Minat terhadap teknologi. Pemikiran berteraskan perniagaan.">A passion for technology. A mind for business.</h2>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Simple is a decision, not a shortcut." data-ms="Ringkas itu satu keputusan, bukan jalan pintas.">Simple is a decision, not a shortcut.</h2>
         </div>
         <div class="reveal">
-          <p class="text-lg leading-8 text-slate-600" data-en="I'm a software architect and technology entrepreneur with over a decade of experience in designing and developing software solutions." data-ms="Saya seorang software architect dan usahawan teknologi dengan pengalaman lebih sedekad dalam mereka bentuk dan membangunkan penyelesaian perisian.">I'm a software architect and technology entrepreneur with over a decade of experience in designing and developing software solutions.</p>
-          <p class="mt-5 leading-8 text-slate-600" data-en="My work brings together software engineering, business understanding and practical problem-solving. From enterprise management systems to custom web and mobile applications, I enjoy turning complex requirements into useful, reliable products." data-ms="Kerja saya menggabungkan kejuruteraan perisian, pemahaman perniagaan dan penyelesaian masalah secara praktikal. Daripada sistem pengurusan perusahaan hingga aplikasi web dan mudah alih tersuai, saya gemar menukar keperluan kompleks kepada produk yang berguna dan boleh dipercayai.">My work brings together software engineering, business understanding and practical problem-solving. From enterprise management systems to custom web and mobile applications, I enjoy turning complex requirements into useful, reliable products.</p>
+          <p class="text-lg leading-8 text-slate-600" data-en="I've spent more than ten years designing and building software for real businesses: the kind of systems people open every morning and expect to just work." data-ms="Lebih sepuluh tahun saya mereka bentuk dan membina perisian untuk perniagaan sebenar: sistem yang orang buka setiap pagi dan harapkan terus berfungsi.">I've spent more than ten years designing and building software for real businesses: the kind of systems people open every morning and expect to just work.</p>
+          <p class="mt-5 leading-8 text-slate-600" data-en="Along the way I learned that most problems don't need more technology. They need clearer thinking. So I keep the architecture clean, pick proven tools over fashionable ones, and leave out anything that doesn't earn its place. The result is software that costs less to run, is easier to change, and outlasts the hype." data-ms="Sepanjang perjalanan, saya belajar bahawa kebanyakan masalah tidak memerlukan lebih banyak teknologi. Ia memerlukan pemikiran yang lebih jelas. Jadi saya kekalkan seni bina yang bersih, pilih alat yang terbukti berbanding yang sedang trending, dan tinggalkan apa sahaja yang tidak memberi nilai. Hasilnya, perisian yang lebih murah untuk dijalankan, lebih mudah diubah dan bertahan lebih lama daripada trend.">Along the way I learned that most problems don't need more technology. They need clearer thinking. So I keep the architecture clean, pick proven tools over fashionable ones, and leave out anything that doesn't earn its place. The result is software that costs less to run, is easier to change, and outlasts the hype.</p>
           <div class="mt-8 grid gap-4 sm:grid-cols-3">
-            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand">10+</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Years in software development" data-ms="Tahun dalam pembangunan perisian">Years in software development</p></div>
-            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand">B2B</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Business-focused solutions" data-ms="Penyelesaian berfokuskan perniagaan">Business-focused solutions</p></div>
-            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand">E2E</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Product lifecycle thinking" data-ms="Pemikiran kitaran hayat produk">Product lifecycle thinking</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand">10+</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Years building software businesses rely on" data-ms="Tahun membina perisian yang perniagaan harapkan">Years building software businesses rely on</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand" data-en="Simple" data-ms="Ringkas">Simple</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Over clever, every single time" data-ms="Lebih baik daripada 'bijak', setiap kali">Over clever, every single time</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand" data-en="Years" data-ms="Tahun">Years</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Not months: how long it should last" data-ms="Bukan bulan: tempoh ia patut bertahan">Not months: how long it should last</p></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- PRINCIPLES: the tagline, unpacked. Principle names stay in English in both languages. -->
+    <section id="principles" class="bg-ink py-20 text-white md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="section-kicker text-xs font-bold uppercase text-blue-300" data-en="PRINCIPLES" data-ms="PRINSIP">PRINCIPLES</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Five rules behind everything I build." data-ms="Lima prinsip di sebalik semua yang saya bina.">Five rules behind everything I build.</h2>
+          <p class="mt-5 leading-7 text-slate-300" data-en="They sound simple. Sticking to them on every project, under every deadline, is the hard part." data-ms="Bunyinya mudah. Yang susah ialah berpegang padanya dalam setiap projek, walaupun dikejar tarikh akhir.">They sound simple. Sticking to them on every project, under every deadline, is the hard part.</p>
+        </div>
+        <ol class="mt-12 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
+          <li class="reveal bg-ink p-6 sm:p-7">
+            <p class="font-mono text-xs font-bold text-blue-300">01</p>
+            <h3 class="mt-4 text-lg font-bold leading-snug">Clean architecture</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-300" data-en="Clear structure and obvious boundaries. The next developer should understand it without me in the room." data-ms="Struktur yang jelas dan sempadan yang nyata. Pembangun seterusnya patut faham tanpa perlu saya di sebelah.">Clear structure and obvious boundaries. The next developer should understand it without me in the room.</p>
+          </li>
+          <li class="reveal bg-ink p-6 sm:p-7">
+            <p class="font-mono text-xs font-bold text-blue-300">02</p>
+            <h3 class="mt-4 text-lg font-bold leading-snug">Practical solutions</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-300" data-en="Solve the problem the business actually has, with tools that fit, not just the newest ones." data-ms="Selesaikan masalah sebenar perniagaan, dengan alat yang sesuai, bukan sekadar yang paling baharu.">Solve the problem the business actually has, with tools that fit, not just the newest ones.</p>
+          </li>
+          <li class="reveal bg-ink p-6 sm:p-7">
+            <p class="font-mono text-xs font-bold text-blue-300">03</p>
+            <h3 class="mt-4 text-lg font-bold leading-snug">Long-term reliability</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-300" data-en="Software should keep working, and stay easy to change, long after launch day." data-ms="Perisian patut terus berfungsi, dan kekal mudah diubah, lama selepas hari pelancaran.">Software should keep working, and stay easy to change, long after launch day.</p>
+          </li>
+          <li class="reveal bg-ink p-6 sm:p-7">
+            <p class="font-mono text-xs font-bold text-rose-300">04</p>
+            <h3 class="mt-4 text-lg font-bold leading-snug">No <span class="strike text-slate-400">overengineering</span></h3>
+            <p class="mt-3 text-sm leading-6 text-slate-300" data-en="No layers, services or abstractions built 'just in case'. Build for today, leave room for tomorrow." data-ms="Tiada lapisan, servis atau abstraksi yang dibina 'manalah tahu nanti perlu'. Bina untuk hari ini, beri ruang untuk esok.">No layers, services or abstractions built 'just in case'. Build for today, leave room for tomorrow.</p>
+          </li>
+          <li class="reveal bg-ink p-6 sm:col-span-2 sm:p-7 lg:col-span-1">
+            <p class="font-mono text-xs font-bold text-rose-300">05</p>
+            <h3 class="mt-4 text-lg font-bold leading-snug">No <span class="strike text-slate-400">unnecessary complexity</span></h3>
+            <p class="mt-3 text-sm leading-6 text-slate-300" data-en="Every moving part has a cost. If it doesn't earn its place, it goes." data-ms="Setiap komponen ada kosnya. Kalau tak memberi nilai, ia dibuang.">Every moving part has a cost. If it doesn't earn its place, it goes.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -165,7 +217,7 @@
         <div class="reveal max-w-2xl">
           <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="WHAT I DO" data-ms="KEPAKARAN SAYA">WHAT I DO</p>
           <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Technology shaped around real business needs." data-ms="Teknologi yang dibentuk berdasarkan keperluan perniagaan sebenar.">Technology shaped around real business needs.</h2>
-          <p class="mt-4 leading-7 text-slate-600" data-en="A combination of technical architecture, engineering and business thinking to deliver solutions that work in the real world." data-ms="Gabungan seni bina teknikal, kejuruteraan dan pemikiran perniagaan untuk menghasilkan penyelesaian yang berkesan dalam dunia sebenar.">A combination of technical architecture, engineering and business thinking to deliver solutions that work in the real world.</p>
+          <p class="mt-4 leading-7 text-slate-600" data-en="Architecture, engineering and business sense, combined to solve the actual problem, not a bigger one." data-ms="Seni bina, kejuruteraan dan pemahaman perniagaan, digabungkan untuk menyelesaikan masalah sebenar, bukan mencipta masalah yang lebih besar.">Architecture, engineering and business sense, combined to solve the actual problem, not a bigger one.</p>
         </div>
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="blocks"></i></div><h3 class="font-bold">Software Architecture</h3><p class="mt-2 text-sm leading-6 text-slate-500">System design, application structure, maintainability and scalable foundations.</p></article>
@@ -274,23 +326,6 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="bg-ink py-20 text-white md:py-24">
-      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
-        <div class="reveal">
-          <p class="section-kicker text-xs font-bold uppercase text-blue-300">HOW I WORK</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">From business challenges to working solutions.</h2>
-          <p class="mt-5 leading-7 text-slate-300">Good software starts with understanding the problem. I value practical design, thoughtful engineering and solutions that can be maintained over time.</p>
-        </div>
-        <div class="reveal grid gap-6 sm:grid-cols-2">
-          <div class="border-l border-blue-400/60 pl-5"><p class="text-sm font-bold text-white">01 · Understand</p><p class="mt-2 text-sm leading-6 text-slate-300">Understand people, processes and business requirements.</p></div>
-          <div class="border-l border-blue-400/60 pl-5"><p class="text-sm font-bold text-white">02 · Architect</p><p class="mt-2 text-sm leading-6 text-slate-300">Design the right structure, technology and data foundation.</p></div>
-          <div class="border-l border-blue-400/60 pl-5"><p class="text-sm font-bold text-white">03 · Build</p><p class="mt-2 text-sm leading-6 text-slate-300">Develop, integrate and refine the solution with purpose.</p></div>
-          <div class="border-l border-blue-400/60 pl-5"><p class="text-sm font-bold text-white">04 · Improve</p><p class="mt-2 text-sm leading-6 text-slate-300">Deploy, maintain and continuously improve the product.</p></div>
-        </div>
-      </div>
-    </section>
-
     <!-- WRITING -->
     <section id="writing" class="py-20 md:py-24">
       <div class="mx-auto max-w-7xl px-5 lg:px-8">
@@ -324,9 +359,9 @@
         <div class="reveal overflow-hidden rounded-[2rem] bg-white shadow-soft">
           <div class="grid lg:grid-cols-[1.1fr_.9fr]">
             <div class="p-8 sm:p-12">
-              <p class="section-kicker text-xs font-bold uppercase text-brand">LET'S CONNECT</p>
-              <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Let's build something together." data-ms="Mari bina sesuatu bersama.">Let's build something together.</h2>
-              <p class="mt-5 leading-7 text-slate-600" data-en="Have an idea, a project or an opportunity to discuss? I'd be happy to connect." data-ms="Ada idea, projek atau peluang untuk dibincangkan? Saya berbesar hati untuk berhubung.">Have an idea, a project or an opportunity to discuss? I'd be happy to connect.</p>
+              <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="LET'S CONNECT" data-ms="MARI BERHUBUNG">LET'S CONNECT</p>
+              <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Need something built to last?" data-ms="Perlukan sesuatu yang dibina untuk bertahan lama?">Need something built to last?</h2>
+              <p class="mt-5 leading-7 text-slate-600" data-en="Tell me what you're trying to solve. If there's a simpler way than the one you have in mind, I'll tell you that too." data-ms="Ceritakan masalah yang anda mahu selesaikan. Kalau ada cara yang lebih mudah daripada yang anda fikirkan, saya akan beritahu juga.">Tell me what you're trying to solve. If there's a simpler way than the one you have in mind, I'll tell you that too.</p>
               <div class="mt-8 flex flex-col gap-3">
                 <a id="whatsappLink" href="https://wa.me/60121234567" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-green-700"><i data-lucide="message-circle" class="h-4 w-4"></i><span data-en="WhatsApp Me" data-ms="Hubungi melalui WhatsApp">WhatsApp Me</span></a>
                 <a id="emailLink" href="mailto:nomail@tajuzzaman.com" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3.5 text-sm font-bold text-ink transition hover:border-brand hover:text-brand"><i data-lucide="mail" class="h-4 w-4"></i><span data-en="Send Me an Email" data-ms="Hantar E-mel">Send Me an Email</span></a>
@@ -354,8 +389,8 @@
 
   <footer class="border-t border-line bg-white pb-24 pt-8 md:pb-8">
     <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-center text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:text-left lg:px-8">
-      <p>© <span id="year"></span> Tajuzzaman. Built with purpose.</p>
-      <p>Building Digital Solutions. Turning Ideas Into Reality.</p>
+      <p>© <span id="year"></span> Tajuzzaman. <span data-en="Built simply, on purpose." data-ms="Dibina ringkas, dengan sengaja.">Built simply, on purpose.</span></p>
+      <p>Clean architecture. Practical solutions. Long-term reliability.</p>
       <a href="#home" class="font-semibold text-brand hover:underline">Back to top ↑</a>
     </div>
   </footer>
@@ -376,7 +411,8 @@
       whatsapp: "60121234567",
       email: "nomail@tajuzzaman.com",
       company: "Aurora Cloud Works Sdn Bhd",
-      title: "Software Architect · Business Owner · Technology Entrepreneur",
+      title: "Software Architect",   // job title on the downloaded contact card
+      tagline: "Clean architecture. Practical solutions. Long-term reliability.",
       website: "https://tajuzzaman.github.io/",
       github: "https://github.com/tajuzzaman"
     };
@@ -449,7 +485,7 @@
     }
 
     document.getElementById("shareProfile").addEventListener("click", async () => {
-      const shareData = {title: "Tajuzzaman", text: PROFILE.title, url: PROFILE.website};
+      const shareData = {title: "Tajuzzaman", text: PROFILE.tagline, url: PROFILE.website};
       if (navigator.share) {
         try { await navigator.share(shareData); } catch (e) { /* user cancelled */ }
       } else if (navigator.clipboard) {
