@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f2a4d" media="(prefers-color-scheme: dark)">
   <meta name="description" content="Tajuzzaman builds software for real businesses. Clean architecture. Practical solutions. Long-term reliability. No overengineering. No unnecessary complexity.">
   <meta property="og:title" content="Tajuzzaman — Clean architecture. Practical solutions.">
   <meta property="og:description" content="Clean architecture. Practical solutions. Long-term reliability. No overengineering. No unnecessary complexity.">
@@ -11,398 +12,348 @@
   <meta property="og:url" content="https://tajuzzaman.github.io/">
   <title>Tajuzzaman — Clean architecture. Practical solutions.</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- Mark that JS is running, so .reveal only hides content when the animation script can show it again. -->
+  <!-- Lets the redline strikes animate only when JS can finish them. -->
   <script>document.documentElement.classList.add('js');</script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: { extend: {
-        colors: {
-          ink: '#172B4D', brand: '#1769AA', mist: '#F1F5F9',
-          muted: '#64748B', line: '#E2E8F0'
-        },
-        fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
-        boxShadow: { soft: '0 18px 50px rgba(23,43,77,.08)' }
-      }}
-    };
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Pinned version: "@latest" can change or remove icons without warning. -->
-  <script src="https://unpkg.com/lucide@1.94.0"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <style>
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
-    .section-kicker { letter-spacing: .16em; }
-    .nav-link { transition: color .2s ease; }
-    .nav-link:hover { color: #1769AA; }
-    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
-    .js .reveal.visible { opacity: 1; transform: translateY(0); }
-    .portrait-pattern {
-      background:
-        radial-gradient(circle at 75% 20%, rgba(23,105,170,.16), transparent 30%),
-        radial-gradient(circle at 15% 80%, rgba(23,43,77,.10), transparent 35%),
-        linear-gradient(135deg,#eaf1f8,#f8fafc 55%,#dbe8f4);
-    }
-    .project-image { background: linear-gradient(135deg,#eaf1f8,#f8fafc); }
-    /* The "No overengineering" signature: a red-pen line drawn through the word once it scrolls into view. */
-    .strike {
-      background-image: linear-gradient(#e11d48, #e11d48);
-      background-repeat: no-repeat;
-      background-position: 0 58%;
-      background-size: 100% 2px;
-    }
-    .js .reveal .strike { background-size: 0% 2px; transition: background-size .6s ease .45s; }
-    .js .reveal.visible .strike { background-size: 100% 2px; }
-    .js .reveal.visible .strike + .strike { transition-delay: .9s; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; transition-delay: 0s !important; }
-      .js .reveal { opacity: 1; transform: none; }
-      .js .reveal .strike { background-size: 100% 2px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-white text-ink antialiased">
-  <!-- Update contact/profile settings in the PROFILE object near the bottom of this file. -->
-  <header class="sticky top-0 z-50 border-b border-line/80 bg-white/90 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-      <a href="#home" class="text-lg font-extrabold tracking-tight text-ink">TAJUZZAMAN<span class="text-brand">.</span></a>
-      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex" aria-label="Main navigation">
-        <a class="nav-link" href="#about" data-en="About" data-ms="Tentang">About</a>
-        <a class="nav-link" href="#principles" data-en="Principles" data-ms="Prinsip">Principles</a>
-        <a class="nav-link" href="#work" data-en="Work" data-ms="Projek">Work</a>
-        <a class="nav-link" href="#writing" data-en="Writing" data-ms="Penulisan">Writing</a>
-        <a class="nav-link" href="#contact" data-en="Contact" data-ms="Hubungi">Contact</a>
+<body>
+  <!-- Contact details live in the PROFILE object near the bottom of this file. -->
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="mark" href="#top">Tajuzzaman<span>/</span><small>Profile</small></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about" data-en="About" data-ms="Tentang">About</a>
+        <a href="#principles" data-en="Principles" data-ms="Prinsip">Principles</a>
+        <a href="#work" data-en="Work" data-ms="Projek">Work</a>
+        <a href="#writing" data-en="Writing" data-ms="Penulisan">Writing</a>
+        <a href="#contact" data-en="Contact" data-ms="Hubungi">Contact</a>
       </nav>
-      <div class="flex items-center gap-2">
-        <button id="languageToggle" class="rounded-full border border-line px-3 py-2 text-xs font-bold text-ink hover:border-brand hover:text-brand" aria-label="Switch language">EN / BM</button>
-        <a href="#contact" class="hidden rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800 sm:inline-flex" data-en="Let's Connect" data-ms="Mari Berhubung">Let's Connect</a>
-        <button id="mobileMenuButton" class="rounded-lg p-2 text-ink md:hidden" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu"></i></button>
-      </div>
+      <button id="languageToggle" class="lang" aria-label="Switch language / Tukar bahasa">EN / BM</button>
     </div>
-    <nav id="mobileMenu" class="hidden border-t border-line bg-white px-5 py-3 md:hidden" aria-label="Mobile navigation">
-      <div class="flex flex-col gap-1 text-sm font-medium text-slate-600">
-        <a class="rounded-lg px-3 py-2" href="#about" data-en="About" data-ms="Tentang">About</a>
-        <a class="rounded-lg px-3 py-2" href="#principles" data-en="Principles" data-ms="Prinsip">Principles</a>
-        <a class="rounded-lg px-3 py-2" href="#work" data-en="Work" data-ms="Projek">Work</a>
-        <a class="rounded-lg px-3 py-2" href="#writing" data-en="Writing" data-ms="Penulisan">Writing</a>
-        <a class="rounded-lg px-3 py-2" href="#contact" data-en="Contact" data-ms="Hubungi">Contact</a>
-      </div>
-    </nav>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section id="home" class="overflow-hidden">
-      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:py-28">
-        <div class="reveal">
-          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.14em] text-brand">
-            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-            <span data-en="Hi, I'm Tajuzzaman" data-ms="Hai, saya Tajuzzaman">Hi, I'm Tajuzzaman</span>
-          </div>
+  <main id="top">
+
+    <!-- §0 HERO: drawing sheet + title block -->
+    <section class="wrap hero">
+      <div class="hero__frame">
+        <div class="hero__main">
+          <p class="label"><span class="label__num">§0</span><span data-en="Hi, I'm Tajuzzaman" data-ms="Hai, saya Tajuzzaman">Hi, I'm Tajuzzaman</span></p>
           <!-- The tagline stays in English in both languages: it is the signature line. -->
-          <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
-            Clean architecture.<br>Practical solutions.<br><span class="text-brand">Long-term reliability.</span>
-          </h1>
-          <p class="mt-6 text-xl font-bold tracking-tight text-slate-400 sm:text-2xl">
-            No <span class="strike">overengineering</span>. No <span class="strike">unnecessary complexity</span>.
-          </p>
-          <p class="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg"
+          <h1 class="tagline">Clean architecture.<br>Practical solutions.<br><em>Long-term reliability.</em></h1>
+          <p class="redlines">No <span class="redline">overengineering</span>. No <span class="redline">unnecessary complexity</span>.</p>
+          <p class="lede"
              data-en="For over a decade I've built the systems businesses run on every day: HR and payroll, legal practice management and custom tools. The goal never changes: software that's easy to understand, simple to change and still working years from now."
-             data-ms="Lebih sedekad saya membina sistem yang digunakan oleh perniagaan setiap hari: HR dan gaji, pengurusan amalan guaman dan sistem tersuai. Matlamatnya tetap sama: perisian yang mudah difahami, mudah diubah dan masih berfungsi bertahun-tahun dari sekarang.">
-            For over a decade I've built the systems businesses run on every day: HR and payroll, legal practice management and custom tools. The goal never changes: software that's easy to understand, simple to change and still working years from now.
-          </p>
-          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-            <button id="saveContactHero" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-900/10 transition hover:-translate-y-0.5 hover:bg-blue-800">
-              <i data-lucide="contact-round" class="h-4 w-4"></i><span data-en="Save My Contact" data-ms="Simpan Kenalan">Save My Contact</span>
-            </button>
-            <a href="#work" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-ink transition hover:border-brand hover:text-brand">
-              <span data-en="Explore My Work" data-ms="Lihat Projek">Explore My Work</span><i data-lucide="arrow-up-right" class="h-4 w-4"></i>
-            </a>
-          </div>
-          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500">
-            <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="h-3.5 w-3.5"></i> Malaysia</span>
-            <span class="inline-flex items-center gap-1.5"><i data-lucide="building-2" class="h-3.5 w-3.5"></i> Aurora Cloud Works Sdn Bhd</span>
+             data-ms="Lebih sedekad saya membina sistem yang digunakan oleh perniagaan setiap hari: HR dan gaji, pengurusan amalan guaman dan sistem tersuai. Matlamatnya tetap sama: perisian yang mudah difahami, mudah diubah dan masih berfungsi bertahun-tahun dari sekarang.">For over a decade I've built the systems businesses run on every day: HR and payroll, legal practice management and custom tools. The goal never changes: software that's easy to understand, simple to change and still working years from now.</p>
+          <div class="actions">
+            <button id="saveContactHero" class="btn btn--ink"><span data-en="Save My Contact" data-ms="Simpan Kenalan">Save My Contact</span></button>
+            <a class="btn" href="#work"><span data-en="Explore My Work" data-ms="Lihat Projek">Explore My Work</span> <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="reveal relative mx-auto w-full max-w-[500px]">
-          <div class="absolute -right-5 -top-5 h-40 w-40 rounded-full bg-blue-100/70 blur-3xl"></div>
-          <div class="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-3 shadow-soft">
-            <div class="portrait-pattern flex min-h-[390px] flex-col items-center justify-center rounded-[1.5rem] px-8 py-12 text-center sm:min-h-[470px]">
-              <!-- Replace this portrait placeholder with your own image: assets/tajuzzaman.jpg -->
-              <div class="flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border-8 border-white/80 bg-white text-5xl font-extrabold text-brand shadow-xl">
-                <img id="profilePhoto" src="assets/tajuzzaman.jpg" alt="Tajuzzaman" class="hidden h-full w-full object-cover" onerror="this.classList.add('hidden')">
-                <span id="portraitInitials">T</span>
-              </div>
-              <p class="mt-7 text-xl font-bold text-ink">Tajuzzaman</p>
-              <p class="mt-1 text-sm text-slate-600" data-en="Builds software that lasts." data-ms="Membina perisian yang tahan lama.">Builds software that lasts.</p>
-              <div class="mt-6 flex flex-wrap justify-center gap-2">
-                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Clean</span>
-                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Practical</span>
-                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Reliable</span>
-              </div>
+
+        <aside class="titleblock" aria-label="Profile">
+          <div class="tb-id">
+            <div class="tb-photo">
+              <!-- Profile photo: assets/tajuzzaman.jpg. The "T" shows until it loads. -->
+              <img id="profilePhoto" src="assets/tajuzzaman.jpg" alt="Tajuzzaman" class="hidden" onerror="this.classList.add('hidden')">
+              <span id="portraitInitials">T</span>
+            </div>
+            <div>
+              <p class="tb-name">Tajuzzaman</p>
+              <p class="tb-sub" data-en="Builds software that lasts." data-ms="Membina perisian yang tahan lama.">Builds software that lasts.</p>
             </div>
           </div>
-          <div class="absolute -bottom-5 -left-5 hidden rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-soft sm:block">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400" data-en="My rule" data-ms="Peraturan saya">My rule</p>
-            <p class="mt-1 text-sm font-bold text-ink" data-en="If it isn't needed, it isn't built." data-ms="Kalau tak perlu, tak dibina.">If it isn't needed, it isn't built.</p>
-          </div>
+          <dl class="tb-rows">
+            <div><dt data-en="Based in" data-ms="Lokasi">Based in</dt><dd>Malaysia</dd></div>
+            <div><dt data-en="Company" data-ms="Syarikat">Company</dt><dd>Aurora Cloud Works Sdn Bhd</dd></div>
+            <div><dt data-en="My rule" data-ms="Peraturan">My rule</dt><dd data-en="If it isn't needed, it isn't built." data-ms="Kalau tak perlu, tak dibina.">If it isn't needed, it isn't built.</dd></div>
+            <div><dt data-en="Sheet" data-ms="Helaian">Sheet</dt><dd>1 / 1</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- §1 ABOUT -->
+    <section id="about" class="section">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <p class="label"><span class="label__num">§1</span><span data-en="A little introduction" data-ms="Pengenalan ringkas">A little introduction</span></p>
+          <h2 data-en="Simple is a decision, not a shortcut." data-ms="Ringkas itu satu keputusan, bukan jalan pintas.">Simple is a decision, not a shortcut.</h2>
+        </header>
+        <div class="prose">
+          <p class="lead" data-en="I've spent more than ten years designing and building software for real businesses: the kind of systems people open every morning and expect to just work." data-ms="Lebih sepuluh tahun saya mereka bentuk dan membina perisian untuk perniagaan sebenar: sistem yang orang buka setiap pagi dan harapkan terus berfungsi.">I've spent more than ten years designing and building software for real businesses: the kind of systems people open every morning and expect to just work.</p>
+          <p data-en="Along the way I learned that most problems don't need more technology. They need clearer thinking. So I keep the architecture clean, pick proven tools over fashionable ones, and leave out anything that doesn't earn its place. The result is software that costs less to run, is easier to change, and outlasts the hype." data-ms="Sepanjang perjalanan, saya belajar bahawa kebanyakan masalah tidak memerlukan lebih banyak teknologi. Ia memerlukan pemikiran yang lebih jelas. Jadi saya kekalkan seni bina yang bersih, pilih alat yang terbukti berbanding yang sedang trending, dan tinggalkan apa sahaja yang tidak memberi nilai. Hasilnya, perisian yang lebih murah untuk dijalankan, lebih mudah diubah dan bertahan lebih lama daripada trend.">Along the way I learned that most problems don't need more technology. They need clearer thinking. So I keep the architecture clean, pick proven tools over fashionable ones, and leave out anything that doesn't earn its place. The result is software that costs less to run, is easier to change, and outlasts the hype.</p>
+          <dl class="figures">
+            <div><dt>10+</dt><dd data-en="Years building software businesses rely on" data-ms="Tahun membina perisian yang perniagaan harapkan">Years building software businesses rely on</dd></div>
+            <div><dt data-en="Simple" data-ms="Ringkas">Simple</dt><dd data-en="Over clever, every single time" data-ms="Lebih baik daripada 'bijak', setiap kali">Over clever, every single time</dd></div>
+            <div><dt data-en="Years" data-ms="Tahun">Years</dt><dd data-en="Not months: how long it should last" data-ms="Bukan bulan: tempoh ia patut bertahan">Not months: how long it should last</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="bg-mist/70 py-20 md:py-24">
-      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.72fr_1.28fr] lg:px-8">
-        <div class="reveal">
-          <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="A LITTLE INTRODUCTION" data-ms="PENGENALAN RINGKAS">A LITTLE INTRODUCTION</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Simple is a decision, not a shortcut." data-ms="Ringkas itu satu keputusan, bukan jalan pintas.">Simple is a decision, not a shortcut.</h2>
-        </div>
-        <div class="reveal">
-          <p class="text-lg leading-8 text-slate-600" data-en="I've spent more than ten years designing and building software for real businesses: the kind of systems people open every morning and expect to just work." data-ms="Lebih sepuluh tahun saya mereka bentuk dan membina perisian untuk perniagaan sebenar: sistem yang orang buka setiap pagi dan harapkan terus berfungsi.">I've spent more than ten years designing and building software for real businesses: the kind of systems people open every morning and expect to just work.</p>
-          <p class="mt-5 leading-8 text-slate-600" data-en="Along the way I learned that most problems don't need more technology. They need clearer thinking. So I keep the architecture clean, pick proven tools over fashionable ones, and leave out anything that doesn't earn its place. The result is software that costs less to run, is easier to change, and outlasts the hype." data-ms="Sepanjang perjalanan, saya belajar bahawa kebanyakan masalah tidak memerlukan lebih banyak teknologi. Ia memerlukan pemikiran yang lebih jelas. Jadi saya kekalkan seni bina yang bersih, pilih alat yang terbukti berbanding yang sedang trending, dan tinggalkan apa sahaja yang tidak memberi nilai. Hasilnya, perisian yang lebih murah untuk dijalankan, lebih mudah diubah dan bertahan lebih lama daripada trend.">Along the way I learned that most problems don't need more technology. They need clearer thinking. So I keep the architecture clean, pick proven tools over fashionable ones, and leave out anything that doesn't earn its place. The result is software that costs less to run, is easier to change, and outlasts the hype.</p>
-          <div class="mt-8 grid gap-4 sm:grid-cols-3">
-            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand">10+</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Years building software businesses rely on" data-ms="Tahun membina perisian yang perniagaan harapkan">Years building software businesses rely on</p></div>
-            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand" data-en="Simple" data-ms="Ringkas">Simple</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Over clever, every single time" data-ms="Lebih baik daripada 'bijak', setiap kali">Over clever, every single time</p></div>
-            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand" data-en="Years" data-ms="Tahun">Years</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Not months: how long it should last" data-ms="Bukan bulan: tempoh ia patut bertahan">Not months: how long it should last</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRINCIPLES: the tagline, unpacked. Principle names stay in English in both languages. -->
-    <section id="principles" class="bg-ink py-20 text-white md:py-24">
-      <div class="mx-auto max-w-7xl px-5 lg:px-8">
-        <div class="reveal max-w-2xl">
-          <p class="section-kicker text-xs font-bold uppercase text-blue-300" data-en="PRINCIPLES" data-ms="PRINSIP">PRINCIPLES</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Five rules behind everything I build." data-ms="Lima prinsip di sebalik semua yang saya bina.">Five rules behind everything I build.</h2>
-          <p class="mt-5 leading-7 text-slate-300" data-en="They sound simple. Sticking to them on every project, under every deadline, is the hard part." data-ms="Bunyinya mudah. Yang susah ialah berpegang padanya dalam setiap projek, walaupun dikejar tarikh akhir.">They sound simple. Sticking to them on every project, under every deadline, is the hard part.</p>
-        </div>
-        <ol class="mt-12 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
-          <li class="reveal bg-ink p-6 sm:p-7">
-            <p class="font-mono text-xs font-bold text-blue-300">01</p>
-            <h3 class="mt-4 text-lg font-bold leading-snug">Clean architecture</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-300" data-en="Clear structure and obvious boundaries. The next developer should understand it without me in the room." data-ms="Struktur yang jelas dan sempadan yang nyata. Pembangun seterusnya patut faham tanpa perlu saya di sebelah.">Clear structure and obvious boundaries. The next developer should understand it without me in the room.</p>
+    <!-- §2 PRINCIPLES: the tagline, unpacked. Principle names stay in English. -->
+    <section id="principles" class="section">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <p class="label"><span class="label__num">§2</span><span data-en="Principles" data-ms="Prinsip">Principles</span></p>
+          <h2 data-en="Five rules behind everything I build." data-ms="Lima prinsip di sebalik semua yang saya bina.">Five rules behind everything I build.</h2>
+          <p class="intro" data-en="They sound simple. Sticking to them on every project, under every deadline, is the hard part." data-ms="Bunyinya mudah. Yang susah ialah berpegang padanya dalam setiap projek, walaupun dikejar tarikh akhir.">They sound simple. Sticking to them on every project, under every deadline, is the hard part.</p>
+        </header>
+        <ol class="rows rows--principles">
+          <li class="row">
+            <span class="callout" aria-hidden="true">1</span>
+            <h3 class="row__title">Clean architecture</h3>
+            <p class="row__text" data-en="Clear structure and obvious boundaries. The next developer should understand it without me in the room." data-ms="Struktur yang jelas dan sempadan yang nyata. Pembangun seterusnya patut faham tanpa perlu saya di sebelah.">Clear structure and obvious boundaries. The next developer should understand it without me in the room.</p>
           </li>
-          <li class="reveal bg-ink p-6 sm:p-7">
-            <p class="font-mono text-xs font-bold text-blue-300">02</p>
-            <h3 class="mt-4 text-lg font-bold leading-snug">Practical solutions</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-300" data-en="Solve the problem the business actually has, with tools that fit, not just the newest ones." data-ms="Selesaikan masalah sebenar perniagaan, dengan alat yang sesuai, bukan sekadar yang paling baharu.">Solve the problem the business actually has, with tools that fit, not just the newest ones.</p>
+          <li class="row">
+            <span class="callout" aria-hidden="true">2</span>
+            <h3 class="row__title">Practical solutions</h3>
+            <p class="row__text" data-en="Solve the problem the business actually has, with tools that fit, not just the newest ones." data-ms="Selesaikan masalah sebenar perniagaan, dengan alat yang sesuai, bukan sekadar yang paling baharu.">Solve the problem the business actually has, with tools that fit, not just the newest ones.</p>
           </li>
-          <li class="reveal bg-ink p-6 sm:p-7">
-            <p class="font-mono text-xs font-bold text-blue-300">03</p>
-            <h3 class="mt-4 text-lg font-bold leading-snug">Long-term reliability</h3>
-            <p class="mt-3 text-sm leading-6 text-slate-300" data-en="Software should keep working, and stay easy to change, long after launch day." data-ms="Perisian patut terus berfungsi, dan kekal mudah diubah, lama selepas hari pelancaran.">Software should keep working, and stay easy to change, long after launch day.</p>
+          <li class="row">
+            <span class="callout" aria-hidden="true">3</span>
+            <h3 class="row__title">Long-term reliability</h3>
+            <p class="row__text" data-en="Software should keep working, and stay easy to change, long after launch day." data-ms="Perisian patut terus berfungsi, dan kekal mudah diubah, lama selepas hari pelancaran.">Software should keep working, and stay easy to change, long after launch day.</p>
           </li>
-          <li class="reveal bg-ink p-6 sm:p-7">
-            <p class="font-mono text-xs font-bold text-rose-300">04</p>
-            <h3 class="mt-4 text-lg font-bold leading-snug">No <span class="strike text-slate-400">overengineering</span></h3>
-            <p class="mt-3 text-sm leading-6 text-slate-300" data-en="No layers, services or abstractions built 'just in case'. Build for today, leave room for tomorrow." data-ms="Tiada lapisan, servis atau abstraksi yang dibina 'manalah tahu nanti perlu'. Bina untuk hari ini, beri ruang untuk esok.">No layers, services or abstractions built 'just in case'. Build for today, leave room for tomorrow.</p>
+          <li class="row">
+            <span class="callout callout--red" aria-hidden="true">4</span>
+            <h3 class="row__title">No <span class="redline">overengineering</span></h3>
+            <p class="row__text" data-en="No layers, services or abstractions built 'just in case'. Build for today, leave room for tomorrow." data-ms="Tiada lapisan, servis atau abstraksi yang dibina 'manalah tahu nanti perlu'. Bina untuk hari ini, beri ruang untuk esok.">No layers, services or abstractions built 'just in case'. Build for today, leave room for tomorrow.</p>
           </li>
-          <li class="reveal bg-ink p-6 sm:col-span-2 sm:p-7 lg:col-span-1">
-            <p class="font-mono text-xs font-bold text-rose-300">05</p>
-            <h3 class="mt-4 text-lg font-bold leading-snug">No <span class="strike text-slate-400">unnecessary complexity</span></h3>
-            <p class="mt-3 text-sm leading-6 text-slate-300" data-en="Every moving part has a cost. If it doesn't earn its place, it goes." data-ms="Setiap komponen ada kosnya. Kalau tak memberi nilai, ia dibuang.">Every moving part has a cost. If it doesn't earn its place, it goes.</p>
+          <li class="row">
+            <span class="callout callout--red" aria-hidden="true">5</span>
+            <h3 class="row__title">No <span class="redline">unnecessary complexity</span></h3>
+            <p class="row__text" data-en="Every moving part has a cost. If it doesn't earn its place, it goes." data-ms="Setiap komponen ada kosnya. Kalau tak memberi nilai, ia dibuang.">Every moving part has a cost. If it doesn't earn its place, it goes.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- EXPERTISE -->
-    <section id="expertise" class="py-20 md:py-24">
-      <div class="mx-auto max-w-7xl px-5 lg:px-8">
-        <div class="reveal max-w-2xl">
-          <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="WHAT I DO" data-ms="KEPAKARAN SAYA">WHAT I DO</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Technology shaped around real business needs." data-ms="Teknologi yang dibentuk berdasarkan keperluan perniagaan sebenar.">Technology shaped around real business needs.</h2>
-          <p class="mt-4 leading-7 text-slate-600" data-en="Architecture, engineering and business sense, combined to solve the actual problem, not a bigger one." data-ms="Seni bina, kejuruteraan dan pemahaman perniagaan, digabungkan untuk menyelesaikan masalah sebenar, bukan mencipta masalah yang lebih besar.">Architecture, engineering and business sense, combined to solve the actual problem, not a bigger one.</p>
-        </div>
-        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="blocks"></i></div><h3 class="font-bold" data-en="Software Architecture" data-ms="Seni Bina Perisian">Software Architecture</h3><p class="mt-2 text-sm leading-6 text-slate-500" data-en="System design, application structure, maintainability and scalable foundations." data-ms="Reka bentuk sistem, struktur aplikasi, kebolehselenggaraan dan asas yang boleh berkembang.">System design, application structure, maintainability and scalable foundations.</p></article>
-          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="monitor-smartphone"></i></div><h3 class="font-bold" data-en="Web &amp; Mobile Development" data-ms="Pembangunan Web &amp; Mudah Alih">Web &amp; Mobile Development</h3><p class="mt-2 text-sm leading-6 text-slate-500" data-en="Enterprise web applications and cross-platform mobile experiences." data-ms="Aplikasi web perusahaan dan aplikasi mudah alih merentas platform.">Enterprise web applications and cross-platform mobile experiences.</p></article>
-          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="database"></i></div><h3 class="font-bold" data-en="Database Engineering" data-ms="Kejuruteraan Pangkalan Data">Database Engineering</h3><p class="mt-2 text-sm leading-6 text-slate-500" data-en="Data modelling, SQL performance, integrations and reliable data workflows." data-ms="Pemodelan data, prestasi SQL, integrasi dan aliran kerja data yang boleh dipercayai.">Data modelling, SQL performance, integrations and reliable data workflows.</p></article>
-          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="cloud"></i></div><h3 class="font-bold" data-en="Cloud &amp; Infrastructure" data-ms="Awan &amp; Infrastruktur">Cloud &amp; Infrastructure</h3><p class="mt-2 text-sm leading-6 text-slate-500" data-en="Hosting, deployment, infrastructure planning and operational reliability." data-ms="Hosting, pelaksanaan sistem, perancangan infrastruktur dan kestabilan operasi.">Hosting, deployment, infrastructure planning and operational reliability.</p></article>
-          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="workflow"></i></div><h3 class="font-bold" data-en="Business Solutions" data-ms="Penyelesaian Perniagaan">Business Solutions</h3><p class="mt-2 text-sm leading-6 text-slate-500" data-en="Digitalising business processes and improving operational workflows." data-ms="Mendigitalkan proses perniagaan dan menambah baik aliran kerja operasi.">Digitalising business processes and improving operational workflows.</p></article>
-          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="lightbulb"></i></div><h3 class="font-bold" data-en="Product Development" data-ms="Pembangunan Produk">Product Development</h3><p class="mt-2 text-sm leading-6 text-slate-500" data-en="Turning product ideas and requirements into useful digital experiences." data-ms="Menjadikan idea dan keperluan produk sebagai pengalaman digital yang berguna.">Turning product ideas and requirements into useful digital experiences.</p></article>
-        </div>
-        <div class="reveal mt-10 rounded-2xl bg-mist p-6 sm:p-8">
-          <p class="text-xs font-bold uppercase tracking-[.15em] text-slate-500" data-en="Technology toolkit" data-ms="Alatan teknologi">Technology toolkit</p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="tech-tag">.NET</span><span class="tech-tag">Flutter</span><span class="tech-tag">Laravel</span><span class="tech-tag">PHP</span><span class="tech-tag">Python</span><span class="tech-tag">Microsoft SQL Server</span><span class="tech-tag">MySQL</span><span class="tech-tag">Azure</span><span class="tech-tag">Google Cloud</span><span class="tech-tag">JavaScript</span>
+    <!-- §3 EXPERTISE -->
+    <section id="expertise" class="section">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <p class="label"><span class="label__num">§3</span><span data-en="What I do" data-ms="Kepakaran saya">What I do</span></p>
+          <h2 data-en="Technology shaped around real business needs." data-ms="Teknologi yang dibentuk berdasarkan keperluan perniagaan sebenar.">Technology shaped around real business needs.</h2>
+          <p class="intro" data-en="Architecture, engineering and business sense, combined to solve the actual problem, not a bigger one." data-ms="Seni bina, kejuruteraan dan pemahaman perniagaan, digabungkan untuk menyelesaikan masalah sebenar, bukan mencipta masalah yang lebih besar.">Architecture, engineering and business sense, combined to solve the actual problem, not a bigger one.</p>
+        </header>
+        <div>
+          <ol class="rows">
+            <li class="row">
+              <span class="row__key">A1</span>
+              <h3 class="row__title" data-en="Software Architecture" data-ms="Seni Bina Perisian">Software Architecture</h3>
+              <p class="row__text" data-en="System design, application structure, maintainability and scalable foundations." data-ms="Reka bentuk sistem, struktur aplikasi, kebolehselenggaraan dan asas yang boleh berkembang.">System design, application structure, maintainability and scalable foundations.</p>
+            </li>
+            <li class="row">
+              <span class="row__key">A2</span>
+              <h3 class="row__title" data-en="Web &amp; Mobile Development" data-ms="Pembangunan Web &amp; Mudah Alih">Web &amp; Mobile Development</h3>
+              <p class="row__text" data-en="Enterprise web applications and cross-platform mobile experiences." data-ms="Aplikasi web perusahaan dan aplikasi mudah alih merentas platform.">Enterprise web applications and cross-platform mobile experiences.</p>
+            </li>
+            <li class="row">
+              <span class="row__key">A3</span>
+              <h3 class="row__title" data-en="Database Engineering" data-ms="Kejuruteraan Pangkalan Data">Database Engineering</h3>
+              <p class="row__text" data-en="Data modelling, SQL performance, integrations and reliable data workflows." data-ms="Pemodelan data, prestasi SQL, integrasi dan aliran kerja data yang boleh dipercayai.">Data modelling, SQL performance, integrations and reliable data workflows.</p>
+            </li>
+            <li class="row">
+              <span class="row__key">A4</span>
+              <h3 class="row__title" data-en="Cloud &amp; Infrastructure" data-ms="Awan &amp; Infrastruktur">Cloud &amp; Infrastructure</h3>
+              <p class="row__text" data-en="Hosting, deployment, infrastructure planning and operational reliability." data-ms="Hosting, pelaksanaan sistem, perancangan infrastruktur dan kestabilan operasi.">Hosting, deployment, infrastructure planning and operational reliability.</p>
+            </li>
+            <li class="row">
+              <span class="row__key">A5</span>
+              <h3 class="row__title" data-en="Business Solutions" data-ms="Penyelesaian Perniagaan">Business Solutions</h3>
+              <p class="row__text" data-en="Digitalising business processes and improving operational workflows." data-ms="Mendigitalkan proses perniagaan dan menambah baik aliran kerja operasi.">Digitalising business processes and improving operational workflows.</p>
+            </li>
+            <li class="row">
+              <span class="row__key">A6</span>
+              <h3 class="row__title" data-en="Product Development" data-ms="Pembangunan Produk">Product Development</h3>
+              <p class="row__text" data-en="Turning product ideas and requirements into useful digital experiences." data-ms="Menjadikan idea dan keperluan produk sebagai pengalaman digital yang berguna.">Turning product ideas and requirements into useful digital experiences.</p>
+            </li>
+          </ol>
+          <div class="bom">
+            <p class="bom__head"><strong data-en="Bill of materials" data-ms="Senarai bahan">Bill of materials</strong><span data-en="Technology toolkit" data-ms="Alatan teknologi">Technology toolkit</span></p>
+            <ol>
+              <li><span>01</span>.NET</li>
+              <li><span>02</span>Flutter</li>
+              <li><span>03</span>Laravel</li>
+              <li><span>04</span>PHP</li>
+              <li><span>05</span>Python</li>
+              <li><span>06</span>Microsoft SQL Server</li>
+              <li><span>07</span>MySQL</li>
+              <li><span>08</span>Azure</li>
+              <li><span>09</span>Google Cloud</li>
+              <li><span>10</span>JavaScript</li>
+            </ol>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- WORK -->
-    <section id="work" class="bg-mist/70 py-20 md:py-24">
-      <div class="mx-auto max-w-7xl px-5 lg:px-8">
-        <div class="reveal flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div class="max-w-2xl">
-            <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="SELECTED WORK" data-ms="PROJEK PILIHAN">SELECTED WORK</p>
-            <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Ideas brought to life." data-ms="Idea yang direalisasikan.">Ideas brought to life.</h2>
-            <p class="mt-4 leading-7 text-slate-600" data-en="A selection of digital products and platforms connected to my work." data-ms="Pilihan produk digital dan platform yang berkaitan dengan kerja saya.">A selection of digital products and platforms connected to my work.</p>
+    <!-- §4 WORK -->
+    <section id="work" class="section">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <p class="label"><span class="label__num">§4</span><span data-en="Selected work" data-ms="Projek pilihan">Selected work</span></p>
+          <h2 data-en="Ideas brought to life." data-ms="Idea yang direalisasikan.">Ideas brought to life.</h2>
+          <p class="intro" data-en="A selection of digital products and platforms connected to my work." data-ms="Pilihan produk digital dan platform yang berkaitan dengan kerja saya.">A selection of digital products and platforms connected to my work.</p>
+          <p class="section__meta" data-en="Enterprise · LegalTech · Custom Software" data-ms="Perusahaan · Teknologi Guaman · Perisian Tersuai">Enterprise · LegalTech · Custom Software</p>
+        </header>
+        <ol class="rows">
+          <li class="row">
+            <span class="row__key">W-01</span>
+            <div class="row__title">
+              <h3>AuroraHRM</h3>
+              <p class="row__type" data-en="Enterprise HRMS" data-ms="HRMS Perusahaan">Enterprise HRMS</p>
+            </div>
+            <div class="row__text">
+              <p data-en="A human resource and payroll management platform designed to support employee administration, attendance, payroll and workforce operations." data-ms="Platform pengurusan sumber manusia dan penggajian yang menyokong pentadbiran pekerja, kehadiran, gaji dan operasi tenaga kerja.">A human resource and payroll management platform designed to support employee administration, attendance, payroll and workforce operations.</p>
+              <a href="https://auroracw.com/" target="_blank" rel="noopener">Aurora Cloud Works ↗</a>
+            </div>
+          </li>
+          <li class="row">
+            <span class="row__key">W-02</span>
+            <div class="row__title">
+              <h3>Maven</h3>
+              <p class="row__type" data-en="Legal Technology" data-ms="Teknologi Guaman">Legal Technology</p>
+            </div>
+            <div class="row__text">
+              <p data-en="Legal practice management software designed to help law firms organise matters, clients, documents and day-to-day operations." data-ms="Perisian pengurusan amalan guaman yang membantu firma guaman mengurus fail, klien, dokumen dan operasi harian.">Legal practice management software designed to help law firms organise matters, clients, documents and day-to-day operations.</p>
+              <a href="https://maven.kelabucloud.com/" target="_blank" rel="noopener"><span data-en="Explore Maven" data-ms="Terokai Maven">Explore Maven</span> ↗</a>
+            </div>
+          </li>
+          <li class="row">
+            <span class="row__key">W-03</span>
+            <div class="row__title">
+              <h3>Kelabu Dev</h3>
+              <p class="row__type" data-en="Custom Software" data-ms="Perisian Tersuai">Custom Software</p>
+            </div>
+            <div class="row__text">
+              <p data-en="Custom software, web applications and digital products shaped around practical business workflows." data-ms="Perisian tersuai, aplikasi web dan produk digital yang dibentuk mengikut aliran kerja perniagaan yang praktikal.">Custom software, web applications and digital products shaped around practical business workflows.</p>
+              <a href="https://kelabudev.kelabucloud.com/" target="_blank" rel="noopener"><span data-en="Explore Kelabu Dev" data-ms="Terokai Kelabu Dev">Explore Kelabu Dev</span> ↗</a>
+            </div>
+          </li>
+          <li class="row">
+            <span class="row__key">W-04</span>
+            <div class="row__title">
+              <h3>Kelabu Cloud</h3>
+              <p class="row__type" data-en="Digital Ventures" data-ms="Usaha Niaga Digital">Digital Ventures</p>
+            </div>
+            <div class="row__text">
+              <p data-en="A digital venture ecosystem for software development, web applications and technology-led projects." data-ms="Ekosistem usaha niaga digital untuk pembangunan perisian, aplikasi web dan projek berteraskan teknologi.">A digital venture ecosystem for software development, web applications and technology-led projects.</p>
+              <a href="https://kelabucloud.com/" target="_blank" rel="noopener"><span data-en="Visit Kelabu Cloud" data-ms="Lawati Kelabu Cloud">Visit Kelabu Cloud</span> ↗</a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- §5 VENTURES -->
+    <section id="ventures" class="section">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <p class="label"><span class="label__num">§5</span><span data-en="Business &amp; digital ecosystem" data-ms="Ekosistem perniagaan &amp; digital">Business &amp; digital ecosystem</span></p>
+          <h2 data-en="Building beyond software." data-ms="Membina lebih daripada perisian.">Building beyond software.</h2>
+          <p class="intro" data-en="Working across business, technology and digital product development." data-ms="Bekerja merentasi perniagaan, teknologi dan pembangunan produk digital.">Working across business, technology and digital product development.</p>
+        </header>
+        <div class="duo">
+          <a href="https://auroracw.com/" target="_blank" rel="noopener">
+            <p class="duo__name">AURORA <span>CLOUD WORKS</span></p>
+            <p class="duo__text" data-en="Enterprise technology, HR management systems and business software solutions." data-ms="Teknologi perusahaan, sistem pengurusan sumber manusia dan penyelesaian perisian perniagaan.">Enterprise technology, HR management systems and business software solutions.</p>
+            <span class="duo__more"><span data-en="Company website" data-ms="Laman web syarikat">Company website</span> ↗</span>
+          </a>
+          <a href="https://kelabucloud.com/" target="_blank" rel="noopener">
+            <p class="duo__name">KELABU <span>CLOUD</span></p>
+            <p class="duo__text" data-en="Digital ventures, custom software development and web-based products." data-ms="Usaha niaga digital, pembangunan perisian tersuai dan produk berasaskan web.">Digital ventures, custom software development and web-based products.</p>
+            <span class="duo__more"><span data-en="Explore ecosystem" data-ms="Terokai ekosistem">Explore ecosystem</span> ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- §6 WRITING -->
+    <section id="writing" class="section">
+      <div class="wrap section__grid">
+        <header class="section__head">
+          <p class="label"><span class="label__num">§6</span><span data-en="Writing &amp; insights" data-ms="Penulisan &amp; pandangan">Writing &amp; insights</span></p>
+          <h2 data-en="Ideas, knowledge &amp; perspectives." data-ms="Idea, ilmu &amp; perspektif.">Ideas, knowledge &amp; perspectives.</h2>
+          <p class="intro" data-en="Sharing what I learn, build and discover along the way." data-ms="Berkongsi apa yang saya pelajari, bina dan temui sepanjang perjalanan.">Sharing what I learn, build and discover along the way.</p>
+        </header>
+        <ol class="rows">
+          <li class="row">
+            <span class="row__key">P-01</span>
+            <div class="row__title">
+              <h3>Tajuzzaman.com</h3>
+              <p class="row__type" data-en="Technology &amp; Development" data-ms="Teknologi &amp; Pembangunan">Technology &amp; Development</p>
+            </div>
+            <div class="row__text">
+              <p data-en="Technical articles, programming, software development, tutorials and technology notes." data-ms="Artikel teknikal, pengaturcaraan, pembangunan perisian, tutorial dan catatan teknologi.">Technical articles, programming, software development, tutorials and technology notes.</p>
+              <a href="https://tajuzzaman.com/" target="_blank" rel="noopener"><span data-en="Read technical blog" data-ms="Baca blog teknikal">Read technical blog</span> ↗</a>
+            </div>
+          </li>
+          <li class="row">
+            <span class="row__key">P-02</span>
+            <div class="row__title">
+              <h3>Tajuzzaman.my</h3>
+              <p class="row__type" data-en="Personal Journal" data-ms="Jurnal Peribadi">Personal Journal</p>
+            </div>
+            <div class="row__text">
+              <p data-en="Personal stories, experiences, reflections and thoughts beyond technology." data-ms="Kisah peribadi, pengalaman, renungan dan buah fikiran di luar dunia teknologi.">Personal stories, experiences, reflections and thoughts beyond technology.</p>
+              <a href="https://tajuzzaman.my/" target="_blank" rel="noopener"><span data-en="Read personal blog" data-ms="Baca blog peribadi">Read personal blog</span> ↗</a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- §7 CONTACT -->
+    <section id="contact" class="section">
+      <div class="wrap">
+        <div class="contact-box">
+          <div class="contact-main">
+            <p class="label"><span class="label__num">§7</span><span data-en="Let's connect" data-ms="Mari berhubung">Let's connect</span></p>
+            <h2 data-en="Need something built to last?" data-ms="Perlukan sesuatu yang dibina untuk bertahan lama?">Need something built to last?</h2>
+            <p class="intro" data-en="Tell me what you're trying to solve. If there's a simpler way than the one you have in mind, I'll tell you that too." data-ms="Ceritakan masalah yang anda mahu selesaikan. Kalau ada cara yang lebih mudah daripada yang anda fikirkan, saya akan beritahu juga.">Tell me what you're trying to solve. If there's a simpler way than the one you have in mind, I'll tell you that too.</p>
+            <div class="contact-btns">
+              <a id="whatsappLink" class="btn btn--ink" href="https://wa.me/60121234567" target="_blank" rel="noopener"><span data-en="WhatsApp Me" data-ms="Hubungi melalui WhatsApp">WhatsApp Me</span></a>
+              <a id="emailLink" class="btn" href="mailto:nomail@tajuzzaman.com"><span data-en="Send Me an Email" data-ms="Hantar E-mel">Send Me an Email</span></a>
+              <button id="saveContact" class="btn"><span data-en="Download Contact Card" data-ms="Muat Turun Kad Kenalan">Download Contact Card</span></button>
+            </div>
+            <div class="contact-links">
+              <a href="https://github.com/tajuzzaman" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub</a>
+              <a href="https://tajuzzaman.com/" target="_blank" rel="noopener"><span data-en="Website" data-ms="Laman Web">Website</span> ↗</a>
+            </div>
           </div>
-          <span class="text-sm font-semibold text-slate-500" data-en="Enterprise · LegalTech · Custom Software" data-ms="Perusahaan · Teknologi Guaman · Perisian Tersuai">Enterprise · LegalTech · Custom Software</span>
-        </div>
-        <div class="mt-12 grid gap-6 lg:grid-cols-2">
-          <article class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
-            <div class="project-image relative flex h-56 items-center justify-center overflow-hidden p-8">
-              <div class="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-4 shadow-lg">
-                <div class="flex items-center justify-between"><div class="h-2 w-24 rounded bg-slate-200"></div><div class="h-5 w-5 rounded-full bg-blue-100"></div></div>
-                <div class="mt-5 grid grid-cols-3 gap-2"><div class="h-14 rounded-lg bg-blue-50"></div><div class="h-14 rounded-lg bg-slate-100"></div><div class="h-14 rounded-lg bg-slate-100"></div></div>
-                <div class="mt-3 h-20 rounded-lg bg-slate-50"><div class="mx-3 pt-4 flex items-end gap-2"><div class="h-7 w-7 rounded-t bg-blue-200"></div><div class="h-12 w-7 rounded-t bg-blue-400"></div><div class="h-9 w-7 rounded-t bg-blue-300"></div><div class="h-14 w-7 rounded-t bg-brand"></div><div class="h-10 w-7 rounded-t bg-blue-200"></div></div></div>
-              </div>
-              <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand" data-en="Enterprise HRMS" data-ms="HRMS Perusahaan">Enterprise HRMS</span>
-            </div>
-            <div class="p-7">
-              <div class="flex items-start justify-between gap-4"><h3 class="text-2xl font-extrabold">AuroraHRM</h3><i data-lucide="arrow-up-right" class="shrink-0 text-brand"></i></div>
-              <p class="mt-3 leading-7 text-slate-600" data-en="A human resource and payroll management platform designed to support employee administration, attendance, payroll and workforce operations." data-ms="Platform pengurusan sumber manusia dan penggajian yang menyokong pentadbiran pekerja, kehadiran, gaji dan operasi tenaga kerja.">A human resource and payroll management platform designed to support employee administration, attendance, payroll and workforce operations.</p>
-              <a class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline" href="https://auroracw.com/" target="_blank" rel="noopener">Aurora Cloud Works <i data-lucide="external-link" class="h-4 w-4"></i></a>
-            </div>
-          </article>
-          <article class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
-            <div class="project-image relative flex h-56 items-center justify-center overflow-hidden p-8">
-              <div class="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-4 shadow-lg">
-                <div class="flex items-center gap-2"><div class="h-7 w-7 rounded-lg bg-slate-800"></div><div class="h-2 w-28 rounded bg-slate-200"></div></div>
-                <div class="mt-5 flex gap-3"><div class="w-1/3 space-y-2"><div class="h-3 rounded bg-slate-100"></div><div class="h-3 rounded bg-slate-100"></div><div class="h-3 rounded bg-slate-100"></div><div class="h-3 rounded bg-slate-100"></div></div><div class="flex-1 rounded-lg bg-slate-50 p-3"><div class="h-3 w-2/3 rounded bg-slate-200"></div><div class="mt-4 space-y-2"><div class="h-6 rounded bg-blue-100"></div><div class="h-6 rounded bg-slate-100"></div><div class="h-6 rounded bg-slate-100"></div></div></div></div>
-              </div>
-              <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand" data-en="Legal Technology" data-ms="Teknologi Guaman">Legal Technology</span>
-            </div>
-            <div class="p-7">
-              <div class="flex items-start justify-between gap-4"><h3 class="text-2xl font-extrabold">Maven</h3><i data-lucide="arrow-up-right" class="shrink-0 text-brand"></i></div>
-              <p class="mt-3 leading-7 text-slate-600" data-en="Legal practice management software designed to help law firms organise matters, clients, documents and day-to-day operations." data-ms="Perisian pengurusan amalan guaman yang membantu firma guaman mengurus fail, klien, dokumen dan operasi harian.">Legal practice management software designed to help law firms organise matters, clients, documents and day-to-day operations.</p>
-              <a class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline" href="https://maven.kelabucloud.com/" target="_blank" rel="noopener"><span data-en="Explore Maven" data-ms="Terokai Maven">Explore Maven</span> <i data-lucide="external-link" class="h-4 w-4"></i></a>
-            </div>
-          </article>
-          <article class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
-            <div class="project-image relative flex h-48 items-center justify-center p-8">
-              <div class="rounded-2xl border border-slate-200 bg-white px-10 py-7 text-center shadow-lg"><p class="text-2xl font-extrabold tracking-tight text-ink">KELABU<span class="text-brand">.</span></p><p class="mt-1 text-[10px] font-bold tracking-[.25em] text-slate-400">DEVELOPMENT</p></div>
-              <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand" data-en="Custom Software" data-ms="Perisian Tersuai">Custom Software</span>
-            </div>
-            <div class="p-7">
-              <h3 class="text-xl font-extrabold">Kelabu Dev</h3>
-              <p class="mt-3 text-sm leading-7 text-slate-600" data-en="Custom software, web applications and digital products shaped around practical business workflows." data-ms="Perisian tersuai, aplikasi web dan produk digital yang dibentuk mengikut aliran kerja perniagaan yang praktikal.">Custom software, web applications and digital products shaped around practical business workflows.</p>
-              <a class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline" href="https://kelabudev.kelabucloud.com/" target="_blank" rel="noopener"><span data-en="Explore Kelabu Dev" data-ms="Terokai Kelabu Dev">Explore Kelabu Dev</span> <i data-lucide="external-link" class="h-4 w-4"></i></a>
-            </div>
-          </article>
-          <article class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
-            <div class="project-image relative flex h-48 items-center justify-center p-8">
-              <div class="rounded-2xl border border-slate-200 bg-white px-10 py-7 text-center shadow-lg"><p class="text-2xl font-extrabold tracking-tight text-ink">KELABU<span class="text-brand"> CLOUD</span></p><p class="mt-1 text-[10px] font-bold tracking-[.25em] text-slate-400">DIGITAL VENTURES</p></div>
-              <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand" data-en="Digital Ventures" data-ms="Usaha Niaga Digital">Digital Ventures</span>
-            </div>
-            <div class="p-7">
-              <h3 class="text-xl font-extrabold">Kelabu Cloud</h3>
-              <p class="mt-3 text-sm leading-7 text-slate-600" data-en="A digital venture ecosystem for software development, web applications and technology-led projects." data-ms="Ekosistem usaha niaga digital untuk pembangunan perisian, aplikasi web dan projek berteraskan teknologi.">A digital venture ecosystem for software development, web applications and technology-led projects.</p>
-              <a class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline" href="https://kelabucloud.com/" target="_blank" rel="noopener"><span data-en="Visit Kelabu Cloud" data-ms="Lawati Kelabu Cloud">Visit Kelabu Cloud</span> <i data-lucide="external-link" class="h-4 w-4"></i></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- VENTURES -->
-    <section id="ventures" class="py-20 md:py-24">
-      <div class="mx-auto max-w-7xl px-5 lg:px-8">
-        <div class="reveal mx-auto max-w-2xl text-center">
-          <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="BUSINESS &amp; DIGITAL ECOSYSTEM" data-ms="EKOSISTEM PERNIAGAAN &amp; DIGITAL">BUSINESS &amp; DIGITAL ECOSYSTEM</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Building beyond software." data-ms="Membina lebih daripada perisian.">Building beyond software.</h2>
-          <p class="mt-4 leading-7 text-slate-600" data-en="Working across business, technology and digital product development." data-ms="Bekerja merentasi perniagaan, teknologi dan pembangunan produk digital.">Working across business, technology and digital product development.</p>
-        </div>
-        <div class="reveal mt-10 grid gap-5 md:grid-cols-2">
-          <a href="https://auroracw.com/" target="_blank" rel="noopener" class="group rounded-3xl border border-line p-8 transition hover:border-blue-200 hover:shadow-soft">
-            <p class="text-2xl font-extrabold tracking-tight">AURORA <span class="text-brand">CLOUD WORKS</span></p>
-            <p class="mt-4 text-sm leading-7 text-slate-600" data-en="Enterprise technology, HR management systems and business software solutions." data-ms="Teknologi perusahaan, sistem pengurusan sumber manusia dan penyelesaian perisian perniagaan.">Enterprise technology, HR management systems and business software solutions.</p>
-            <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand"><span data-en="Company website" data-ms="Laman web syarikat">Company website</span> <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1"></i></span>
-          </a>
-          <a href="https://kelabucloud.com/" target="_blank" rel="noopener" class="group rounded-3xl border border-line p-8 transition hover:border-blue-200 hover:shadow-soft">
-            <p class="text-2xl font-extrabold tracking-tight">KELABU <span class="text-brand">CLOUD</span></p>
-            <p class="mt-4 text-sm leading-7 text-slate-600" data-en="Digital ventures, custom software development and web-based products." data-ms="Usaha niaga digital, pembangunan perisian tersuai dan produk berasaskan web.">Digital ventures, custom software development and web-based products.</p>
-            <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand"><span data-en="Explore ecosystem" data-ms="Terokai ekosistem">Explore ecosystem</span> <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1"></i></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- WRITING -->
-    <section id="writing" class="py-20 md:py-24">
-      <div class="mx-auto max-w-7xl px-5 lg:px-8">
-        <div class="reveal max-w-2xl">
-          <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="WRITING &amp; INSIGHTS" data-ms="PENULISAN &amp; PANDANGAN">WRITING &amp; INSIGHTS</p>
-          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Ideas, knowledge &amp; perspectives." data-ms="Idea, ilmu &amp; perspektif.">Ideas, knowledge &amp; perspectives.</h2>
-          <p class="mt-4 leading-7 text-slate-600" data-en="Sharing what I learn, build and discover along the way." data-ms="Berkongsi apa yang saya pelajari, bina dan temui sepanjang perjalanan.">Sharing what I learn, build and discover along the way.</p>
-        </div>
-        <div class="mt-10 grid gap-5 md:grid-cols-2">
-          <a href="https://tajuzzaman.com/" target="_blank" rel="noopener" class="reveal group rounded-3xl border border-line p-7 transition hover:-translate-y-1 hover:shadow-soft">
-            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="code-2"></i></div>
-            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-brand" data-en="Technology &amp; Development" data-ms="Teknologi &amp; Pembangunan">Technology &amp; Development</p>
-            <h3 class="mt-2 text-2xl font-extrabold">Tajuzzaman.com</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-600" data-en="Technical articles, programming, software development, tutorials and technology notes." data-ms="Artikel teknikal, pengaturcaraan, pembangunan perisian, tutorial dan catatan teknologi.">Technical articles, programming, software development, tutorials and technology notes.</p>
-            <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand"><span data-en="Read technical blog" data-ms="Baca blog teknikal">Read technical blog</span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
-          </a>
-          <a href="https://tajuzzaman.my/" target="_blank" rel="noopener" class="reveal group rounded-3xl border border-line p-7 transition hover:-translate-y-1 hover:shadow-soft">
-            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="book-open"></i></div>
-            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-brand" data-en="Personal Journal" data-ms="Jurnal Peribadi">Personal Journal</p>
-            <h3 class="mt-2 text-2xl font-extrabold">Tajuzzaman.my</h3>
-            <p class="mt-3 text-sm leading-7 text-slate-600" data-en="Personal stories, experiences, reflections and thoughts beyond technology." data-ms="Kisah peribadi, pengalaman, renungan dan buah fikiran di luar dunia teknologi.">Personal stories, experiences, reflections and thoughts beyond technology.</p>
-            <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand"><span data-en="Read personal blog" data-ms="Baca blog peribadi">Read personal blog</span> <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="bg-mist/70 py-20 md:py-24">
-      <div class="mx-auto max-w-5xl px-5 lg:px-8">
-        <div class="reveal overflow-hidden rounded-[2rem] bg-white shadow-soft">
-          <div class="grid lg:grid-cols-[1.1fr_.9fr]">
-            <div class="p-8 sm:p-12">
-              <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="LET'S CONNECT" data-ms="MARI BERHUBUNG">LET'S CONNECT</p>
-              <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Need something built to last?" data-ms="Perlukan sesuatu yang dibina untuk bertahan lama?">Need something built to last?</h2>
-              <p class="mt-5 leading-7 text-slate-600" data-en="Tell me what you're trying to solve. If there's a simpler way than the one you have in mind, I'll tell you that too." data-ms="Ceritakan masalah yang anda mahu selesaikan. Kalau ada cara yang lebih mudah daripada yang anda fikirkan, saya akan beritahu juga.">Tell me what you're trying to solve. If there's a simpler way than the one you have in mind, I'll tell you that too.</p>
-              <div class="mt-8 flex flex-col gap-3">
-                <a id="whatsappLink" href="https://wa.me/60121234567" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-green-700"><i data-lucide="message-circle" class="h-4 w-4"></i><span data-en="WhatsApp Me" data-ms="Hubungi melalui WhatsApp">WhatsApp Me</span></a>
-                <a id="emailLink" href="mailto:nomail@tajuzzaman.com" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3.5 text-sm font-bold text-ink transition hover:border-brand hover:text-brand"><i data-lucide="mail" class="h-4 w-4"></i><span data-en="Send Me an Email" data-ms="Hantar E-mel">Send Me an Email</span></a>
-                <button id="saveContact" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-3.5 text-sm font-bold text-slate-600 transition hover:border-brand hover:text-brand"><i data-lucide="contact-round" class="h-4 w-4"></i><span data-en="Download Contact Card" data-ms="Muat Turun Kad Kenalan">Download Contact Card</span></button>
-              </div>
-              <div class="mt-8 flex flex-wrap gap-4 text-sm font-semibold text-slate-500">
-                <a href="https://github.com/tajuzzaman" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-brand"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> GitHub</a>
-                <a href="https://tajuzzaman.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-brand"><i data-lucide="globe" class="h-4 w-4"></i> <span data-en="Website" data-ms="Laman Web">Website</span></a>
-              </div>
-            </div>
-            <div class="flex flex-col items-center justify-center bg-slate-50 p-8 sm:p-12">
-              <div class="text-center">
-                <p class="text-sm font-bold text-ink" data-en="Scan or share my profile" data-ms="Imbas atau kongsi profil saya">Scan or share my profile</p>
-                <p class="mt-2 text-xs text-slate-500" data-en="Keep my digital business card handy." data-ms="Simpan kad perniagaan digital saya.">Keep my digital business card handy.</p>
-              </div>
-              <div id="qrcode" class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"></div>
-              <button id="shareProfile" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline"><i data-lucide="share-2" class="h-4 w-4"></i><span data-en="Share My Profile" data-ms="Kongsi Profil">Share My Profile</span></button>
-              <p class="mt-8 text-center text-xs leading-6 text-slate-400">Aurora Cloud Works Sdn Bhd<br>Malaysia</p>
-            </div>
+          <div class="contact-side">
+            <p class="label" data-en="Scan or share my profile" data-ms="Imbas atau kongsi profil saya">Scan or share my profile</p>
+            <div id="qrcode"></div>
+            <small data-en="Keep my digital business card handy." data-ms="Simpan kad perniagaan digital saya.">Keep my digital business card handy.</small>
+            <button id="shareProfile" class="share"><span data-en="Share My Profile" data-ms="Kongsi Profil">Share My Profile</span></button>
+            <address>Aurora Cloud Works Sdn Bhd<br>Malaysia</address>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-line bg-white pb-24 pt-8 md:pb-8">
-    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-center text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:text-left lg:px-8">
+  <footer class="footer">
+    <div class="wrap footer__inner">
       <p>© <span id="year"></span> Tajuzzaman. <span data-en="Built simply, on purpose." data-ms="Dibina ringkas, dengan sengaja.">Built simply, on purpose.</span></p>
       <p>Clean architecture. Practical solutions. Long-term reliability.</p>
-      <a href="#home" class="font-semibold text-brand hover:underline" data-en="Back to top ↑" data-ms="Kembali ke atas ↑">Back to top ↑</a>
+      <a href="#top" data-en="Back to top ↑" data-ms="Kembali ke atas ↑">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- Mobile quick-contact bar for NFC visitors -->
-  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 backdrop-blur md:hidden">
-    <div class="mx-auto flex max-w-lg gap-2">
-      <button id="mobileSaveContact" class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-3 py-3 text-sm font-bold text-white"><i data-lucide="contact-round" class="h-4 w-4"></i> <span data-en="Save Contact" data-ms="Simpan Kenalan">Save Contact</span></button>
-      <a href="https://wa.me/60121234567" target="_blank" rel="noopener" class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-green-600 px-3 py-3 text-sm font-bold text-white"><i data-lucide="message-circle" class="h-4 w-4"></i> WhatsApp</a>
-    </div>
+  <!-- Quick-contact bar on phones (for visitors from the NFC card / QR code) -->
+  <div class="quickbar">
+    <button id="mobileSaveContact" class="btn btn--ink"><span data-en="Save Contact" data-ms="Simpan Kenalan">Save Contact</span></button>
+    <a class="btn" href="https://wa.me/60121234567" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     // Central profile settings — update these values when your public details change.
     const PROFILE = {
@@ -417,13 +368,11 @@
       github: "https://github.com/tajuzzaman"
     };
 
-    // Icons and the QR code come from CDNs; if one fails to load, the rest of the page must still work.
-    const renderIcons = () => { if (window.lucide) lucide.createIcons(); };
-
     // Add ?source=nfc or ?source=qr to the URL to distinguish business-card visits.
     const visitSource = new URLSearchParams(window.location.search).get("source");
     if (visitSource) document.documentElement.dataset.visitSource = visitSource;
 
+    // Contact card (.vcf) download
     function downloadVCard() {
       const escapeVcf = value => String(value).replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
       const lines = [
@@ -449,19 +398,7 @@
       document.getElementById(id)?.addEventListener("click", downloadVCard);
     });
 
-    const menuButton = document.getElementById("mobileMenuButton");
-    const mobileMenu = document.getElementById("mobileMenu");
-    menuButton.addEventListener("click", () => {
-      const open = mobileMenu.classList.toggle("hidden") === false;
-      menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.innerHTML = open ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
-      renderIcons();
-    });
-    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-      mobileMenu.classList.add("hidden"); menuButton.setAttribute("aria-expanded", "false");
-      menuButton.innerHTML = '<i data-lucide="menu"></i>'; renderIcons();
-    }));
-
+    // EN / BM: every element with data-en and data-ms swaps its text.
     let currentLanguage = "en";
     document.getElementById("languageToggle").addEventListener("click", () => {
       currentLanguage = currentLanguage === "en" ? "ms" : "en";
@@ -472,18 +409,20 @@
       document.getElementById("languageToggle").textContent = currentLanguage === "en" ? "EN / BM" : "BM / EN";
     });
 
+    // QR code to this profile (skipped quietly if the QR library could not load)
     const profileUrl = new URL(PROFILE.website);
     profileUrl.searchParams.set("source", "qr");
     if (window.QRCode) {
       new QRCode(document.getElementById("qrcode"), {
-        text: profileUrl.toString(), width: 156, height: 156,
-        colorDark: "#172B4D", colorLight: "#FFFFFF",
+        text: profileUrl.toString(), width: 148, height: 148,
+        colorDark: "#17233b", colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
       });
     } else {
       document.getElementById("qrcode").hidden = true;
     }
 
+    // Share button: native share sheet, else copy the link
     document.getElementById("shareProfile").addEventListener("click", async () => {
       const shareData = {title: "Tajuzzaman", text: PROFILE.tagline, url: PROFILE.website};
       if (navigator.share) {
@@ -492,29 +431,24 @@
         await navigator.clipboard.writeText(PROFILE.website);
         const label = document.querySelector("#shareProfile span");
         label.textContent = currentLanguage === "en" ? "Link copied" : "Pautan disalin";
-        setTimeout(() => label.textContent = currentLanguage === "en" ? "Share My Profile" : "Kongsi Profil", 2200);
+        setTimeout(() => label.textContent = label.dataset[currentLanguage], 2200);
       } else {
         window.prompt(currentLanguage === "en" ? "Copy this profile link:" : "Salin pautan profil ini:", PROFILE.website);
       }
     });
 
-    // Reveal-on-scroll, with a graceful fallback when IntersectionObserver is unavailable.
-    const revealItems = document.querySelectorAll(".reveal");
+    // Redline: draw the strike through a word once it scrolls into view
+    const redlines = document.querySelectorAll(".redline");
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
-        });
-      }, {threshold: 0.12});
-      revealItems.forEach(el => observer.observe(el));
-    } else revealItems.forEach(el => el.classList.add("visible"));
+      const io = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add("is-drawn"); io.unobserve(entry.target); }
+      }), {threshold: 0.6});
+      redlines.forEach(el => io.observe(el));
+    } else redlines.forEach(el => el.classList.add("is-drawn"));
 
-    document.querySelectorAll(".tech-tag").forEach(el => el.className += " rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600");
     document.getElementById("year").textContent = new Date().getFullYear();
-    renderIcons();
 
-    // Show supplied photo automatically once assets/tajuzzaman.jpg is added.
-    // A cached photo can finish loading before this script runs, so check for that as well as listening.
+    // Show the profile photo once it loads (it may already be loaded from cache).
     const photo = document.getElementById("profilePhoto");
     const showPhoto = () => {
       photo.classList.remove("hidden");
