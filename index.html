@@ -1,132 +1,491 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- EDIT: tajuk tab browser & penerangan pendek (keluar kat Google / bila share link) -->
-  <title>Tajuzzaman — Portfolio</title>
-  <meta name="description" content="Tajuzzaman's personal portfolio: about, skills, projects and contact.">
-  <meta property="og:title" content="Tajuzzaman — Portfolio">
-  <meta property="og:description" content="About, skills, projects and contact.">
-  <meta property="og:url" content="https://tajuzzaman.github.io/">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Tajuzzaman — Software Architect, Business Owner and Technology Entrepreneur. Building Digital Solutions. Turning Ideas Into Reality.">
+  <meta property="og:title" content="Tajuzzaman | Digital Solutions & Technology">
+  <meta property="og:description" content="Software Architect · Business Owner · Technology Entrepreneur">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tajuzzaman.github.io/">
+  <title>Tajuzzaman — Building Digital Solutions</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <!-- Mark that JS is running, so .reveal only hides content when the animation script can show it again. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          ink: '#172B4D', brand: '#1769AA', mist: '#F1F5F9',
+          muted: '#64748B', line: '#E2E8F0'
+        },
+        fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+        boxShadow: { soft: '0 18px 50px rgba(23,43,77,.08)' }
+      }}
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Pinned version: "@latest" can change or remove icons without warning. -->
+  <script src="https://unpkg.com/lucide@1.94.0"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    .section-kicker { letter-spacing: .16em; }
+    .nav-link { transition: color .2s ease; }
+    .nav-link:hover { color: #1769AA; }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .js .reveal.visible { opacity: 1; transform: translateY(0); }
+    .portrait-pattern {
+      background:
+        radial-gradient(circle at 75% 20%, rgba(23,105,170,.16), transparent 30%),
+        radial-gradient(circle at 15% 80%, rgba(23,43,77,.10), transparent 35%),
+        linear-gradient(135deg,#eaf1f8,#f8fafc 55%,#dbe8f4);
+    }
+    .project-image { background: linear-gradient(135deg,#eaf1f8,#f8fafc); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
-<body>
-
-  <header class="nav">
-    <div class="wrap">
-      <a class="brand" href="#top">tajuzzaman</a>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+<body class="bg-white text-ink antialiased">
+  <!-- Update contact/profile settings in the PROFILE object near the bottom of this file. -->
+  <header class="sticky top-0 z-50 border-b border-line/80 bg-white/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <a href="#home" class="text-lg font-extrabold tracking-tight text-ink">TAJUZZAMAN<span class="text-brand">.</span></a>
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex" aria-label="Main navigation">
+        <a class="nav-link" href="#about" data-en="About" data-ms="Tentang">About</a>
+        <a class="nav-link" href="#expertise" data-en="Expertise" data-ms="Kepakaran">Expertise</a>
+        <a class="nav-link" href="#work" data-en="Work" data-ms="Projek">Work</a>
+        <a class="nav-link" href="#writing" data-en="Writing" data-ms="Penulisan">Writing</a>
+        <a class="nav-link" href="#contact" data-en="Contact" data-ms="Hubungi">Contact</a>
       </nav>
+      <div class="flex items-center gap-2">
+        <button id="languageToggle" class="rounded-full border border-line px-3 py-2 text-xs font-bold text-ink hover:border-brand hover:text-brand" aria-label="Switch language">EN / BM</button>
+        <a href="#contact" class="hidden rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800 sm:inline-flex" data-en="Let's Connect" data-ms="Mari Berhubung">Let's Connect</a>
+        <button id="mobileMenuButton" class="rounded-lg p-2 text-ink md:hidden" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+      </div>
     </div>
+    <nav id="mobileMenu" class="hidden border-t border-line bg-white px-5 py-3 md:hidden" aria-label="Mobile navigation">
+      <div class="flex flex-col gap-1 text-sm font-medium text-slate-600">
+        <a class="rounded-lg px-3 py-2" href="#about" data-en="About" data-ms="Tentang">About</a>
+        <a class="rounded-lg px-3 py-2" href="#expertise" data-en="Expertise" data-ms="Kepakaran">Expertise</a>
+        <a class="rounded-lg px-3 py-2" href="#work" data-en="Work" data-ms="Projek">Work</a>
+        <a class="rounded-lg px-3 py-2" href="#writing" data-en="Writing" data-ms="Penulisan">Writing</a>
+        <a class="rounded-lg px-3 py-2" href="#contact" data-en="Contact" data-ms="Hubungi">Contact</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="top">
-
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="wrap">
-        <!-- EDIT: nak letak gambar? Simpan gambar sebagai photo.jpg dalam repo,
-             lepas tu tukar "T" di bawah jadi: <img src="photo.jpg" alt="Tajuzzaman"> -->
-        <div class="avatar">T</div>
-        <p class="eyebrow">Hi, I'm</p>
-        <h1>Tajuzzaman</h1>
-        <!-- EDIT: kerja / bidang + lokasi -->
-        <p class="role">Web Developer · Malaysia</p>
-        <!-- EDIT: 1–2 ayat pasal diri kau -->
-        <p class="lead">I build clean, fast websites and small tools that make everyday work easier. Currently learning, building and sharing what I make here.</p>
-        <div class="actions">
-          <a class="btn primary" href="#projects">See my work</a>
-          <a class="btn" href="#contact">Get in touch</a>
+  <main>
+    <!-- HERO -->
+    <section id="home" class="overflow-hidden">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:py-28">
+        <div class="reveal">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[.14em] text-brand">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            <span data-en="Software Architect & Technology Entrepreneur" data-ms="Software Architect & Usahawan Teknologi">Software Architect & Technology Entrepreneur</span>
+          </div>
+          <h1 class="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            Building Digital Solutions.<br><span class="text-brand">Turning Ideas Into Reality.</span>
+          </h1>
+          <p class="mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg"
+             data-en="I design and build practical software solutions that help businesses grow, operate smarter and embrace digital transformation."
+             data-ms="Saya mereka bentuk dan membangunkan penyelesaian perisian praktikal yang membantu perniagaan berkembang, beroperasi dengan lebih cekap dan menerima transformasi digital.">
+            I design and build practical software solutions that help businesses grow, operate smarter and embrace digital transformation.
+          </p>
+          <p class="mt-4 text-sm font-semibold text-slate-500">Software Architect · Business Owner · Technology Entrepreneur</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <button id="saveContactHero" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-900/10 transition hover:-translate-y-0.5 hover:bg-blue-800">
+              <i data-lucide="contact-round" class="h-4 w-4"></i><span data-en="Save My Contact" data-ms="Simpan Kenalan">Save My Contact</span>
+            </button>
+            <a href="#work" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-ink transition hover:border-brand hover:text-brand">
+              <span data-en="Explore My Work" data-ms="Lihat Projek">Explore My Work</span><i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="h-3.5 w-3.5"></i> Malaysia</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="building-2" class="h-3.5 w-3.5"></i> Aurora Cloud Works Sdn Bhd</span>
+          </div>
+        </div>
+        <div class="reveal relative mx-auto w-full max-w-[500px]">
+          <div class="absolute -right-5 -top-5 h-40 w-40 rounded-full bg-blue-100/70 blur-3xl"></div>
+          <div class="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-3 shadow-soft">
+            <div class="portrait-pattern flex min-h-[390px] flex-col items-center justify-center rounded-[1.5rem] px-8 py-12 text-center sm:min-h-[470px]">
+              <!-- Replace this portrait placeholder with your own image: assets/tajuzzaman.jpg -->
+              <div class="flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border-8 border-white/80 bg-white text-5xl font-extrabold text-brand shadow-xl">
+                <img id="profilePhoto" src="assets/tajuzzaman.jpg" alt="Tajuzzaman — corporate casual portrait" class="hidden h-full w-full object-cover" onerror="this.classList.add('hidden')">
+                <span id="portraitInitials">T</span>
+              </div>
+              <p class="mt-7 text-xl font-bold text-ink">Tajuzzaman</p>
+              <p class="mt-1 text-sm text-slate-600">Software Architect & Entrepreneur</p>
+              <div class="mt-6 flex flex-wrap justify-center gap-2">
+                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Software</span>
+                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Business</span>
+                <span class="rounded-full border border-white bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-600">Innovation</span>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-5 -left-5 hidden rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-soft sm:block">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">My approach</p>
+            <p class="mt-1 text-sm font-bold text-ink">Technology with purpose.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section id="about" class="about">
-      <div class="wrap">
-        <h2>About</h2>
-        <!-- EDIT: cerita pendek pasal diri kau -->
-        <p>I enjoy turning ideas into things people can actually use. I care about simple design, readable code and getting the details right. Outside of work, I like exploring new tech and picking up new skills.</p>
+    <!-- ABOUT -->
+    <section id="about" class="bg-mist/70 py-20 md:py-24">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.72fr_1.28fr] lg:px-8">
+        <div class="reveal">
+          <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="A LITTLE INTRODUCTION" data-ms="PENGENALAN RINGKAS">A LITTLE INTRODUCTION</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="A passion for technology. A mind for business." data-ms="Minat terhadap teknologi. Pemikiran berteraskan perniagaan.">A passion for technology. A mind for business.</h2>
+        </div>
+        <div class="reveal">
+          <p class="text-lg leading-8 text-slate-600" data-en="I'm a software architect and technology entrepreneur with over a decade of experience in designing and developing software solutions." data-ms="Saya seorang software architect dan usahawan teknologi dengan pengalaman lebih sedekad dalam mereka bentuk dan membangunkan penyelesaian perisian.">I'm a software architect and technology entrepreneur with over a decade of experience in designing and developing software solutions.</p>
+          <p class="mt-5 leading-8 text-slate-600" data-en="My work brings together software engineering, business understanding and practical problem-solving. From enterprise management systems to custom web and mobile applications, I enjoy turning complex requirements into useful, reliable products." data-ms="Kerja saya menggabungkan kejuruteraan perisian, pemahaman perniagaan dan penyelesaian masalah secara praktikal. Daripada sistem pengurusan perusahaan hingga aplikasi web dan mudah alih tersuai, saya gemar menukar keperluan kompleks kepada produk yang berguna dan boleh dipercayai.">My work brings together software engineering, business understanding and practical problem-solving. From enterprise management systems to custom web and mobile applications, I enjoy turning complex requirements into useful, reliable products.</p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand">10+</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Years in software development" data-ms="Tahun dalam pembangunan perisian">Years in software development</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand">B2B</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Business-focused solutions" data-ms="Penyelesaian berfokuskan perniagaan">Business-focused solutions</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl font-extrabold text-brand">E2E</p><p class="mt-1 text-xs font-semibold text-slate-500" data-en="Product lifecycle thinking" data-ms="Pemikiran kitaran hayat produk">Product lifecycle thinking</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ SKILLS ============ -->
-    <section id="skills">
-      <div class="wrap">
-        <h2>Skills</h2>
-        <!-- EDIT: tambah / buang skill -->
-        <ul class="tags">
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>JavaScript</li>
-          <li>Git &amp; GitHub</li>
-          <li>Responsive design</li>
-          <li>UI design</li>
-        </ul>
+    <!-- EXPERTISE -->
+    <section id="expertise" class="py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="WHAT I DO" data-ms="KEPAKARAN SAYA">WHAT I DO</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Technology shaped around real business needs." data-ms="Teknologi yang dibentuk berdasarkan keperluan perniagaan sebenar.">Technology shaped around real business needs.</h2>
+          <p class="mt-4 leading-7 text-slate-600" data-en="A combination of technical architecture, engineering and business thinking to deliver solutions that work in the real world." data-ms="Gabungan seni bina teknikal, kejuruteraan dan pemikiran perniagaan untuk menghasilkan penyelesaian yang berkesan dalam dunia sebenar.">A combination of technical architecture, engineering and business thinking to deliver solutions that work in the real world.</p>
+        </div>
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="blocks"></i></div><h3 class="font-bold">Software Architecture</h3><p class="mt-2 text-sm leading-6 text-slate-500">System design, application structure, maintainability and scalable foundations.</p></article>
+          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="monitor-smartphone"></i></div><h3 class="font-bold">Web & Mobile Development</h3><p class="mt-2 text-sm leading-6 text-slate-500">Enterprise web applications and cross-platform mobile experiences.</p></article>
+          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="database"></i></div><h3 class="font-bold">Database Engineering</h3><p class="mt-2 text-sm leading-6 text-slate-500">Data modelling, SQL performance, integrations and reliable data workflows.</p></article>
+          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="cloud"></i></div><h3 class="font-bold">Cloud & Infrastructure</h3><p class="mt-2 text-sm leading-6 text-slate-500">Hosting, deployment, infrastructure planning and operational reliability.</p></article>
+          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="workflow"></i></div><h3 class="font-bold">Business Solutions</h3><p class="mt-2 text-sm leading-6 text-slate-500">Digitalising business processes and improving operational workflows.</p></article>
+          <article class="reveal rounded-2xl border border-line p-6 transition hover:-translate-y-1 hover:shadow-soft"><div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="lightbulb"></i></div><h3 class="font-bold">Product Development</h3><p class="mt-2 text-sm leading-6 text-slate-500">Turning product ideas and requirements into useful digital experiences.</p></article>
+        </div>
+        <div class="reveal mt-10 rounded-2xl bg-mist p-6 sm:p-8">
+          <p class="text-xs font-bold uppercase tracking-[.15em] text-slate-500">Technology toolkit</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="tech-tag">.NET</span><span class="tech-tag">Flutter</span><span class="tech-tag">Laravel</span><span class="tech-tag">PHP</span><span class="tech-tag">Python</span><span class="tech-tag">Microsoft SQL Server</span><span class="tech-tag">MySQL</span><span class="tech-tag">Azure</span><span class="tech-tag">Google Cloud</span><span class="tech-tag">JavaScript</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ PROJECTS ============ -->
-    <section id="projects">
-      <div class="wrap">
-        <h2>Projects</h2>
-        <!-- EDIT: satu <article class="card"> = satu projek. Copy-paste untuk tambah. -->
-        <div class="grid">
-          <article class="card">
-            <h3>Project One</h3>
-            <p class="meta">HTML · CSS · JavaScript</p>
-            <p>A short sentence on what this project does and who it helps.</p>
-            <div class="links">
-              <a href="https://github.com/beyta">Code</a>
-              <a href="#">Live</a>
+    <!-- WORK -->
+    <section id="work" class="bg-mist/70 py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <p class="section-kicker text-xs font-bold uppercase text-brand" data-en="SELECTED WORK" data-ms="PROJEK PILIHAN">SELECTED WORK</p>
+            <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Ideas brought to life." data-ms="Idea yang direalisasikan.">Ideas brought to life.</h2>
+            <p class="mt-4 leading-7 text-slate-600" data-en="A selection of digital products and platforms connected to my work." data-ms="Pilihan produk digital dan platform yang berkaitan dengan kerja saya.">A selection of digital products and platforms connected to my work.</p>
+          </div>
+          <span class="text-sm font-semibold text-slate-500">Enterprise · LegalTech · Custom Software</span>
+        </div>
+        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+          <article class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+            <div class="project-image relative flex h-56 items-center justify-center overflow-hidden p-8">
+              <div class="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-4 shadow-lg">
+                <div class="flex items-center justify-between"><div class="h-2 w-24 rounded bg-slate-200"></div><div class="h-5 w-5 rounded-full bg-blue-100"></div></div>
+                <div class="mt-5 grid grid-cols-3 gap-2"><div class="h-14 rounded-lg bg-blue-50"></div><div class="h-14 rounded-lg bg-slate-100"></div><div class="h-14 rounded-lg bg-slate-100"></div></div>
+                <div class="mt-3 h-20 rounded-lg bg-slate-50"><div class="mx-3 pt-4 flex items-end gap-2"><div class="h-7 w-7 rounded-t bg-blue-200"></div><div class="h-12 w-7 rounded-t bg-blue-400"></div><div class="h-9 w-7 rounded-t bg-blue-300"></div><div class="h-14 w-7 rounded-t bg-brand"></div><div class="h-10 w-7 rounded-t bg-blue-200"></div></div></div>
+              </div>
+              <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand">Enterprise HRMS</span>
+            </div>
+            <div class="p-7">
+              <div class="flex items-start justify-between gap-4"><h3 class="text-2xl font-extrabold">AuroraHRM</h3><i data-lucide="arrow-up-right" class="shrink-0 text-brand"></i></div>
+              <p class="mt-3 leading-7 text-slate-600" data-en="A human resource and payroll management platform designed to support employee administration, attendance, payroll and workforce operations." data-ms="Platform pengurusan sumber manusia dan penggajian yang menyokong pentadbiran pekerja, kehadiran, gaji dan operasi tenaga kerja.">A human resource and payroll management platform designed to support employee administration, attendance, payroll and workforce operations.</p>
+              <a class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline" href="https://auroracw.com/" target="_blank" rel="noopener">Aurora Cloud Works <i data-lucide="external-link" class="h-4 w-4"></i></a>
             </div>
           </article>
-          <article class="card">
-            <h3>Project Two</h3>
-            <p class="meta">Design · Web</p>
-            <p>What problem it solves, and one thing you're proud of in it.</p>
-            <div class="links">
-              <a href="https://github.com/beyta">Code</a>
-              <a href="#">Live</a>
+          <article class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+            <div class="project-image relative flex h-56 items-center justify-center overflow-hidden p-8">
+              <div class="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-4 shadow-lg">
+                <div class="flex items-center gap-2"><div class="h-7 w-7 rounded-lg bg-slate-800"></div><div class="h-2 w-28 rounded bg-slate-200"></div></div>
+                <div class="mt-5 flex gap-3"><div class="w-1/3 space-y-2"><div class="h-3 rounded bg-slate-100"></div><div class="h-3 rounded bg-slate-100"></div><div class="h-3 rounded bg-slate-100"></div><div class="h-3 rounded bg-slate-100"></div></div><div class="flex-1 rounded-lg bg-slate-50 p-3"><div class="h-3 w-2/3 rounded bg-slate-200"></div><div class="mt-4 space-y-2"><div class="h-6 rounded bg-blue-100"></div><div class="h-6 rounded bg-slate-100"></div><div class="h-6 rounded bg-slate-100"></div></div></div></div>
+              </div>
+              <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand">Legal Technology</span>
+            </div>
+            <div class="p-7">
+              <div class="flex items-start justify-between gap-4"><h3 class="text-2xl font-extrabold">Maven</h3><i data-lucide="arrow-up-right" class="shrink-0 text-brand"></i></div>
+              <p class="mt-3 leading-7 text-slate-600" data-en="Legal practice management software designed to help law firms organise matters, clients, documents and day-to-day operations." data-ms="Perisian pengurusan amalan guaman yang membantu firma guaman mengurus fail, klien, dokumen dan operasi harian.">Legal practice management software designed to help law firms organise matters, clients, documents and day-to-day operations.</p>
+              <a class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline" href="https://maven.kelabucloud.com/" target="_blank" rel="noopener">Explore Maven <i data-lucide="external-link" class="h-4 w-4"></i></a>
             </div>
           </article>
-          <article class="card">
-            <h3>Project Three</h3>
-            <p class="meta">Side project</p>
-            <p>Something you built to learn, with a line on what you learned.</p>
-            <div class="links">
-              <a href="https://github.com/beyta">Code</a>
+          <article class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+            <div class="project-image relative flex h-48 items-center justify-center p-8">
+              <div class="rounded-2xl border border-slate-200 bg-white px-10 py-7 text-center shadow-lg"><p class="text-2xl font-extrabold tracking-tight text-ink">KELABU<span class="text-brand">.</span></p><p class="mt-1 text-[10px] font-bold tracking-[.25em] text-slate-400">DEVELOPMENT</p></div>
+              <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand">Custom Software</span>
+            </div>
+            <div class="p-7">
+              <h3 class="text-xl font-extrabold">Kelabu Dev</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">Custom software, web applications and digital products shaped around practical business workflows.</p>
+              <a class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline" href="https://kelabudev.kelabucloud.com/" target="_blank" rel="noopener">Explore Kelabu Dev <i data-lucide="external-link" class="h-4 w-4"></i></a>
+            </div>
+          </article>
+          <article class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+            <div class="project-image relative flex h-48 items-center justify-center p-8">
+              <div class="rounded-2xl border border-slate-200 bg-white px-10 py-7 text-center shadow-lg"><p class="text-2xl font-extrabold tracking-tight text-ink">KELABU<span class="text-brand"> CLOUD</span></p><p class="mt-1 text-[10px] font-bold tracking-[.25em] text-slate-400">DIGITAL VENTURES</p></div>
+              <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand">Digital Ventures</span>
+            </div>
+            <div class="p-7">
+              <h3 class="text-xl font-extrabold">Kelabu Cloud</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-600">A digital venture ecosystem for software development, web applications and technology-led projects.</p>
+              <a class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline" href="https://kelabucloud.com/" target="_blank" rel="noopener">Visit Kelabu Cloud <i data-lucide="external-link" class="h-4 w-4"></i></a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section id="contact" class="contact">
-      <div class="wrap">
-        <h2>Contact</h2>
-        <p>Have a project in mind or just want to say hi? My inbox is open.</p>
-        <!-- EDIT: tukar link ke akaun kau. Buang yang tak pakai. -->
-        <ul class="socials">
-          <li><a class="btn primary" href="mailto:you@example.com">Email me</a></li>
-          <li><a class="btn" href="https://github.com/beyta">GitHub</a></li>
-          <li><a class="btn" href="https://www.linkedin.com/">LinkedIn</a></li>
-        </ul>
+    <!-- VENTURES -->
+    <section id="ventures" class="py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="section-kicker text-xs font-bold uppercase text-brand">BUSINESS & DIGITAL ECOSYSTEM</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Building beyond software.</h2>
+          <p class="mt-4 leading-7 text-slate-600">Working across business, technology and digital product development.</p>
+        </div>
+        <div class="reveal mt-10 grid gap-5 md:grid-cols-2">
+          <a href="https://auroracw.com/" target="_blank" rel="noopener" class="group rounded-3xl border border-line p-8 transition hover:border-blue-200 hover:shadow-soft">
+            <p class="text-2xl font-extrabold tracking-tight">AURORA <span class="text-brand">CLOUD WORKS</span></p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Enterprise technology, HR management systems and business software solutions.</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand">Company website <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1"></i></span>
+          </a>
+          <a href="https://kelabucloud.com/" target="_blank" rel="noopener" class="group rounded-3xl border border-line p-8 transition hover:border-blue-200 hover:shadow-soft">
+            <p class="text-2xl font-extrabold tracking-tight">KELABU <span class="text-brand">CLOUD</span></p>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Digital ventures, custom software development and web-based products.</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand">Explore ecosystem <i data-lucide="arrow-up-right" class="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1"></i></span>
+          </a>
+        </div>
       </div>
     </section>
 
+    <!-- EXPERIENCE -->
+    <section class="bg-ink py-20 text-white md:py-24">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
+        <div class="reveal">
+          <p class="section-kicker text-xs font-bold uppercase text-blue-300">HOW I WORK</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">From business challenges to working solutions.</h2>
+          <p class="mt-5 leading-7 text-slate-300">Good software starts with understanding the problem. I value practical design, thoughtful engineering and solutions that can be maintained over time.</p>
+        </div>
+        <div class="reveal grid gap-6 sm:grid-cols-2">
+          <div class="border-l border-blue-400/60 pl-5"><p class="text-sm font-bold text-white">01 · Understand</p><p class="mt-2 text-sm leading-6 text-slate-300">Understand people, processes and business requirements.</p></div>
+          <div class="border-l border-blue-400/60 pl-5"><p class="text-sm font-bold text-white">02 · Architect</p><p class="mt-2 text-sm leading-6 text-slate-300">Design the right structure, technology and data foundation.</p></div>
+          <div class="border-l border-blue-400/60 pl-5"><p class="text-sm font-bold text-white">03 · Build</p><p class="mt-2 text-sm leading-6 text-slate-300">Develop, integrate and refine the solution with purpose.</p></div>
+          <div class="border-l border-blue-400/60 pl-5"><p class="text-sm font-bold text-white">04 · Improve</p><p class="mt-2 text-sm leading-6 text-slate-300">Deploy, maintain and continuously improve the product.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WRITING -->
+    <section id="writing" class="py-20 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="section-kicker text-xs font-bold uppercase text-brand">WRITING & INSIGHTS</p>
+          <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Ideas, knowledge & perspectives.</h2>
+          <p class="mt-4 leading-7 text-slate-600">Sharing what I learn, build and discover along the way.</p>
+        </div>
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <a href="https://tajuzzaman.com/" target="_blank" rel="noopener" class="reveal group rounded-3xl border border-line p-7 transition hover:-translate-y-1 hover:shadow-soft">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="code-2"></i></div>
+            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-brand">Technology & Development</p>
+            <h3 class="mt-2 text-2xl font-extrabold">Tajuzzaman.com</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Technical articles, programming, software development, tutorials and technology notes.</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand">Read technical blog <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+          </a>
+          <a href="https://tajuzzaman.my/" target="_blank" rel="noopener" class="reveal group rounded-3xl border border-line p-7 transition hover:-translate-y-1 hover:shadow-soft">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-brand"><i data-lucide="book-open"></i></div>
+            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-brand">Personal Journal</p>
+            <h3 class="mt-2 text-2xl font-extrabold">Tajuzzaman.my</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Personal stories, experiences, reflections and thoughts beyond technology.</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand">Read personal blog <i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="bg-mist/70 py-20 md:py-24">
+      <div class="mx-auto max-w-5xl px-5 lg:px-8">
+        <div class="reveal overflow-hidden rounded-[2rem] bg-white shadow-soft">
+          <div class="grid lg:grid-cols-[1.1fr_.9fr]">
+            <div class="p-8 sm:p-12">
+              <p class="section-kicker text-xs font-bold uppercase text-brand">LET'S CONNECT</p>
+              <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl" data-en="Let's build something together." data-ms="Mari bina sesuatu bersama.">Let's build something together.</h2>
+              <p class="mt-5 leading-7 text-slate-600" data-en="Have an idea, a project or an opportunity to discuss? I'd be happy to connect." data-ms="Ada idea, projek atau peluang untuk dibincangkan? Saya berbesar hati untuk berhubung.">Have an idea, a project or an opportunity to discuss? I'd be happy to connect.</p>
+              <div class="mt-8 flex flex-col gap-3">
+                <a id="whatsappLink" href="https://wa.me/60121234567" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-green-700"><i data-lucide="message-circle" class="h-4 w-4"></i><span data-en="WhatsApp Me" data-ms="Hubungi melalui WhatsApp">WhatsApp Me</span></a>
+                <a id="emailLink" href="mailto:nomail@tajuzzaman.com" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3.5 text-sm font-bold text-ink transition hover:border-brand hover:text-brand"><i data-lucide="mail" class="h-4 w-4"></i><span data-en="Send Me an Email" data-ms="Hantar E-mel">Send Me an Email</span></a>
+                <button id="saveContact" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-5 py-3.5 text-sm font-bold text-slate-600 transition hover:border-brand hover:text-brand"><i data-lucide="contact-round" class="h-4 w-4"></i><span data-en="Download Contact Card" data-ms="Muat Turun Kad Kenalan">Download Contact Card</span></button>
+              </div>
+              <div class="mt-8 flex flex-wrap gap-4 text-sm font-semibold text-slate-500">
+                <a href="https://github.com/tajuzzaman" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-brand"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> GitHub</a>
+                <a href="https://tajuzzaman.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:text-brand"><i data-lucide="globe" class="h-4 w-4"></i> Website</a>
+              </div>
+            </div>
+            <div class="flex flex-col items-center justify-center bg-slate-50 p-8 sm:p-12">
+              <div class="text-center">
+                <p class="text-sm font-bold text-ink" data-en="Scan or share my profile" data-ms="Imbas atau kongsi profil saya">Scan or share my profile</p>
+                <p class="mt-2 text-xs text-slate-500" data-en="Keep my digital business card handy." data-ms="Simpan kad perniagaan digital saya.">Keep my digital business card handy.</p>
+              </div>
+              <div id="qrcode" class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"></div>
+              <button id="shareProfile" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline"><i data-lucide="share-2" class="h-4 w-4"></i><span data-en="Share My Profile" data-ms="Kongsi Profil">Share My Profile</span></button>
+              <p class="mt-8 text-center text-xs leading-6 text-slate-400">Aurora Cloud Works Sdn Bhd<br>Malaysia</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <div class="wrap">© 2026 Tajuzzaman · Hosted on GitHub Pages</div>
+  <footer class="border-t border-line bg-white pb-24 pt-8 md:pb-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-center text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:text-left lg:px-8">
+      <p>© <span id="year"></span> Tajuzzaman. Built with purpose.</p>
+      <p>Building Digital Solutions. Turning Ideas Into Reality.</p>
+      <a href="#home" class="font-semibold text-brand hover:underline">Back to top ↑</a>
+    </div>
   </footer>
 
+  <!-- Mobile quick-contact bar for NFC visitors -->
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 p-3 backdrop-blur md:hidden">
+    <div class="mx-auto flex max-w-lg gap-2">
+      <button id="mobileSaveContact" class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-3 py-3 text-sm font-bold text-white"><i data-lucide="contact-round" class="h-4 w-4"></i> Save Contact</button>
+      <a href="https://wa.me/60121234567" target="_blank" rel="noopener" class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-green-600 px-3 py-3 text-sm font-bold text-white"><i data-lucide="message-circle" class="h-4 w-4"></i> WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    // Central profile settings — update these values when your public details change.
+    const PROFILE = {
+      name: "Tajuzzaman",
+      phone: "+60121234567",
+      whatsapp: "60121234567",
+      email: "nomail@tajuzzaman.com",
+      company: "Aurora Cloud Works Sdn Bhd",
+      title: "Software Architect · Business Owner · Technology Entrepreneur",
+      website: "https://tajuzzaman.github.io/",
+      github: "https://github.com/tajuzzaman"
+    };
+
+    // Icons and the QR code come from CDNs; if one fails to load, the rest of the page must still work.
+    const renderIcons = () => { if (window.lucide) lucide.createIcons(); };
+
+    // Add ?source=nfc or ?source=qr to the URL to distinguish business-card visits.
+    const visitSource = new URLSearchParams(window.location.search).get("source");
+    if (visitSource) document.documentElement.dataset.visitSource = visitSource;
+
+    function downloadVCard() {
+      const escapeVcf = value => String(value).replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
+      const lines = [
+        "BEGIN:VCARD", "VERSION:3.0",
+        `FN:${escapeVcf(PROFILE.name)}`,
+        `N:${escapeVcf(PROFILE.name)};;;;`,
+        `ORG:${escapeVcf(PROFILE.company)}`,
+        `TITLE:${escapeVcf(PROFILE.title)}`,
+        `TEL;TYPE=CELL,VOICE:${PROFILE.phone}`,
+        `EMAIL;TYPE=INTERNET:${PROFILE.email}`,
+        `URL:${PROFILE.website}`,
+        `URL:${PROFILE.github}`,
+        "END:VCARD"
+      ];
+      const blob = new Blob([lines.join("\r\n")], {type: "text/vcard;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "Tajuzzaman.vcf";
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+    ["saveContactHero", "saveContact", "mobileSaveContact"].forEach(id => {
+      document.getElementById(id)?.addEventListener("click", downloadVCard);
+    });
+
+    const menuButton = document.getElementById("mobileMenuButton");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuButton.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("hidden") === false;
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.innerHTML = open ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+      renderIcons();
+    });
+    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      mobileMenu.classList.add("hidden"); menuButton.setAttribute("aria-expanded", "false");
+      menuButton.innerHTML = '<i data-lucide="menu"></i>'; renderIcons();
+    }));
+
+    let currentLanguage = "en";
+    document.getElementById("languageToggle").addEventListener("click", () => {
+      currentLanguage = currentLanguage === "en" ? "ms" : "en";
+      document.documentElement.lang = currentLanguage;
+      document.querySelectorAll("[data-en][data-ms]").forEach(el => {
+        el.textContent = el.dataset[currentLanguage];
+      });
+      document.getElementById("languageToggle").textContent = currentLanguage === "en" ? "EN / BM" : "BM / EN";
+    });
+
+    const profileUrl = new URL(PROFILE.website);
+    profileUrl.searchParams.set("source", "qr");
+    if (window.QRCode) {
+      new QRCode(document.getElementById("qrcode"), {
+        text: profileUrl.toString(), width: 156, height: 156,
+        colorDark: "#172B4D", colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    } else {
+      document.getElementById("qrcode").hidden = true;
+    }
+
+    document.getElementById("shareProfile").addEventListener("click", async () => {
+      const shareData = {title: "Tajuzzaman", text: PROFILE.title, url: PROFILE.website};
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (e) { /* user cancelled */ }
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(PROFILE.website);
+        const label = document.querySelector("#shareProfile span");
+        label.textContent = currentLanguage === "en" ? "Link copied" : "Pautan disalin";
+        setTimeout(() => label.textContent = currentLanguage === "en" ? "Share My Profile" : "Kongsi Profil", 2200);
+      } else {
+        window.prompt("Copy this profile link:", PROFILE.website);
+      }
+    });
+
+    // Reveal-on-scroll, with a graceful fallback when IntersectionObserver is unavailable.
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+        });
+      }, {threshold: 0.12});
+      revealItems.forEach(el => observer.observe(el));
+    } else revealItems.forEach(el => el.classList.add("visible"));
+
+    document.querySelectorAll(".tech-tag").forEach(el => el.className += " rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600");
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderIcons();
+
+    // Show supplied photo automatically once assets/tajuzzaman.jpg is added.
+    // A cached photo can finish loading before this script runs, so check for that as well as listening.
+    const photo = document.getElementById("profilePhoto");
+    const showPhoto = () => {
+      photo.classList.remove("hidden");
+      document.getElementById("portraitInitials").classList.add("hidden");
+    };
+    if (photo.complete && photo.naturalWidth > 0) showPhoto();
+    else photo.addEventListener("load", showPhoto);
+  </script>
 </body>
 </html>
